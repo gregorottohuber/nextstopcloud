@@ -31,7 +31,8 @@
             --term-dark-green: #002b11;
             --xmas-red: #ff4d4d;
             --xmas-red-dim: rgba(255, 77, 77, 0.45);
-            --dz-orange: #ff6600;
+            --xmas-gold: #ffd166;
+            --cloud-blue: #38bdf8;
             --gemini-blue: #4da6ff;
             --font-stack: 'Fira Code', monospace;
         }
@@ -67,7 +68,7 @@
             max-width: 920px; width: 100%;
             border: 1px solid var(--term-green-dim);
             padding: 25px;
-            box-shadow: 0 0 25px var(--term-green-glow), inset 0 0 18px rgba(255, 77, 77, 0.06);
+            box-shadow: 0 0 25px var(--term-green-glow), inset 0 0 18px rgba(56, 189, 248, 0.06);
             background-color: rgba(10, 14, 20, 0.96);
             position: relative;
             z-index: 1;
@@ -84,6 +85,9 @@
         .xmas-badge {
             color: var(--xmas-red);
         }
+        .cloud-badge {
+            color: var(--cloud-blue);
+        }
         .ascii-art {
             font-size: 0.62rem; line-height: 1.2;
             color: var(--term-green);
@@ -94,8 +98,9 @@
             display: flex; justify-content: space-between; align-items: center;
             background-color: rgba(0, 43, 17, 0.3);
             border: 1px solid var(--term-dark-green);
-            border-left: 3px solid var(--xmas-red);
+            border-left: 3px solid var(--cloud-blue);
             padding: 12px 16px; margin-bottom: 25px; font-size: 0.88rem;
+            flex-wrap: wrap; gap: 10px;
         }
         .profile-link {
             color: #fff; text-decoration: none;
@@ -120,9 +125,9 @@
             flex-wrap: wrap; gap: 10px; transition: all 0.2s ease;
         }
         .case-study-card:hover {
-            border-style: solid; border-color: var(--xmas-red);
+            border-style: solid; border-color: var(--cloud-blue);
             background-color: rgba(0, 43, 17, 0.25);
-            box-shadow: 0 0 10px rgba(255, 77, 77, 0.14);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.14);
         }
         .case-study-info { flex: 1; min-width: 250px; }
         .case-study-title { color: var(--term-green); font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
@@ -173,6 +178,19 @@
         .cli-input-line { display: flex; align-items: center; padding: 8px 15px; border-top: 1px dashed var(--term-dark-green); background-color: #05080c; }
         .cli-input-line input { background: transparent; border: none; outline: none; color: var(--term-green); font-family: var(--font-stack); font-size: 0.9rem; flex-grow: 1; }
         .terminal-footer { text-align: center; font-size: 0.8rem; color: var(--term-green-dim); border-top: 1px dashed var(--xmas-red-dim); padding-top: 15px; }
+        .footer-legal-link {
+            color: var(--term-green-dim);
+            text-decoration: none;
+            opacity: 0.72;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: opacity 0.2s, color 0.2s;
+        }
+        .footer-legal-link:hover {
+            opacity: 1;
+            color: var(--term-green);
+            text-decoration: underline;
+        }
 
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -214,7 +232,7 @@
     <div class="scanline"></div>
     <div class="terminal-container">
         <header class="terminal-header">
-            <div class="sys-info"><span>SYS_UPTIME: 99.98%</span><span>LOC: DE-FRA</span><span class="xmas-badge">❄ SEASON: WINTER_2026</span><span>SEC_LEVEL: SOVEREIGN</span></div>
+            <div class="sys-info"><span>SYS_UPTIME: 99.99%</span><span>LOC: DE-FRA</span><span class="cloud-badge">◆ CLOUD_ARCHITECT</span><span class="xmas-badge">❄ XMAS_2026 // 2.5K</span></div>
             <pre class="ascii-art">
  _  _ ____ _  _ ___ ____ ___ ____ ___  ____ _    ____ _  _ ___  
  |\ | |___  \/   |  [__   |  |  | |__] |    |    |  | |  | |  \ 
@@ -223,14 +241,14 @@
         </header>
 
         <div class="profile-bar">
-            <span>AUTHOR: <strong>Gregor Otto Huber</strong></span>
-            <a href="https://www.linkedin.com/in/gregor-otto-huber" target="_blank" class="profile-link">[LinkedIn Profile ↗]</a>
+            <span>AUTHOR: <strong>Gregor Otto Huber</strong> <span style="color: var(--term-green-dim); font-size: 0.8rem;">// Cloud Solution Architect</span></span>
+            <a href="https://www.linkedin.com/in/gregor-otto-huber" target="_blank" class="profile-link">[LinkedIn 2.5K+ ↗]</a>
         </div>
 
         <!-- 1. Interactive Terminal Shell -->
         <section class="interactive-terminal">
-            <div class="terminal-bar"><span class="terminal-title" id="shell-title">cli_shell_v2.7.1</span><span id="shell-status">STATUS: ONLINE</span></div>
-            <div class="terminal-body" id="cli-output"><p>Type <span class="highlight">'cat 0'</span> for DZ BANK Farewell, <span class="highlight">'christmas'</span> for Reindeer Run, <span class="highlight">'install Gemini'</span>, or <span class="highlight">'help'</span>.</p></div>
+            <div class="terminal-bar"><span class="terminal-title" id="shell-title">cli_shell_v2.8.0</span><span id="shell-status">STATUS: ONLINE</span></div>
+            <div class="terminal-body" id="cli-output"><p>Type <span class="highlight">'cat 0'</span> for New Chapter &amp; 2.5K Milestone, <span class="highlight">'christmas'</span> for Winter Cloud Runner ❄, or <span class="highlight">'help'</span>.</p></div>
             <div class="cli-input-line"><span class="prompt" id="cli-prompt">root@nextstopcloud:~#</span><input type="text" id="cli-input" autofocus autocomplete="off" spellcheck="false"></div>
         </section>
 
@@ -239,7 +257,7 @@
         <nav class="tag-filter">
             <span class="filter-label">FILTER_TAGS:</span>
             <button class="tag-btn active" data-tag="all">[ALL]</button>
-            <button class="tag-btn" data-tag="dzbank">[#dzbank]</button>
+            <button class="tag-btn" data-tag="milestone">[#milestone]</button>
             <button class="tag-btn" data-tag="sovereignty">[#sovereignty]</button>
             <button class="tag-btn" data-tag="azure">[#azure]</button>
             <button class="tag-btn" data-tag="powerplatform">[#powerplatform]</button>
@@ -247,36 +265,43 @@
         </nav>
 
         <main class="posts-grid" id="posts-container">
-            <article class="post-card" data-post-id="goodbye-dzbank" data-tags="dzbank">
-                <div class="post-meta"><span class="log-level" style="color: var(--xmas-red);">[EXIT_LOG] LOG_ID: 0x00</span><span class="post-date">2026-11-20</span></div>
-                <h2 class="post-title">Goodbye DZ BANK: A Retrospective on Teamwork, Cloud Transformation &amp; Shared Milestones</h2>
-                <p class="post-excerpt">Today marks the end of an extraordinary chapter. Leaving DZ BANK after years of building, scaling, and modernizing enterprise cloud platforms together—a heartfelt thank you to the engineers, architects, and colleagues who made it all possible.</p>
-                <div class="post-tags"><span class="tag">#dzbank</span> <span class="tag">#teamwork</span> <span class="tag">#platformengineering</span> <span class="tag">#thankyou</span></div>
+            <article class="post-card" data-post-id="new-chapter-milestone" data-tags="milestone sovereignty azure">
+                <div class="post-meta"><span class="log-level" style="color: var(--cloud-blue);">[BOOT_LOG] LOG_ID: 0x00</span><span class="post-date">2026-12-06</span></div>
+                <h2 class="post-title">New Chapter at Microsoft &amp; 2,500 Followers on LinkedIn: Gratitude &amp; What’s Next</h2>
+                <p class="post-excerpt">December marks the start of an exciting new journey as a Cloud Solution Architect at Microsoft—focusing on Sovereign Cloud, Cloud AI, and Security. Coinciding with reaching 2,500 followers on LinkedIn, here is a heartfelt thank you to this community.</p>
+                <div class="post-tags"><span class="tag">#milestone</span> <span class="tag">#sovereignty</span> <span class="tag">#azure</span> <span class="tag">#community</span></div>
                 <div class="click-hint">[Click to Read or type 'cat 0' ↗]</div>
             </article>
+            <article class="post-card" data-post-id="goodbye-dzbank" data-tags="milestone">
+                <div class="post-meta"><span class="log-level" style="color: var(--xmas-red);">[EXIT_LOG] LOG_ID: 0x01</span><span class="post-date">2026-11-20</span></div>
+                <h2 class="post-title">Goodbye DZ BANK: A Retrospective on Teamwork, Cloud Transformation &amp; Shared Milestones</h2>
+                <p class="post-excerpt">Closing an extraordinary chapter after years of building, scaling, and modernizing enterprise cloud platforms together—a heartfelt thank you to the engineers, architects, and colleagues who made it all possible.</p>
+                <div class="post-tags"><span class="tag">#milestone</span> <span class="tag">#teamwork</span> <span class="tag">#platformengineering</span> <span class="tag">#thankyou</span></div>
+                <div class="click-hint">[Click to Read or type 'cat 1' ↗]</div>
+            </article>
             <article class="post-card" data-post-id="sovereign-cloud" data-tags="sovereignty azure security">
-                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x01</span><span class="post-date">2026-10-24</span></div>
+                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x02</span><span class="post-date">2026-10-24</span></div>
                 <h2 class="post-title">Microsoft Sovereign Cloud in Germany: Architecture, Compliance &amp; Delos Cloud</h2>
                 <p class="post-excerpt">An analysis of Microsoft's cloud strategy for the public sector and regulated industries in Germany. Examining data residency, Confidential Computing, and the strategic role of Delos Cloud for digital sovereignty.</p>
                 <div class="post-tags"><span class="tag">#sovereignty</span> <span class="tag">#azure</span> <span class="tag">#security</span></div>
                 <div class="click-hint">[Click to Read ↗]</div>
             </article>
             <article class="post-card" data-post-id="keyvault-powerplatform" data-tags="azure powerplatform security">
-                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x02</span><span class="post-date">2026-10-18</span></div>
+                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x03</span><span class="post-date">2026-10-18</span></div>
                 <h2 class="post-title">Azure Key Vault Integration in Microsoft Power Platform: Enterprise Secrets Management</h2>
                 <p class="post-excerpt">Securely managing connection strings and credentials in Power Apps &amp; Power Automate. How environment variables paired with Azure Key Vault eliminate secret sprawl in enterprise low-code environments.</p>
                 <div class="post-tags"><span class="tag">#azure</span> <span class="tag">#powerplatform</span> <span class="tag">#security</span></div>
                 <div class="click-hint">[Click to Read ↗]</div>
             </article>
             <article class="post-card" data-post-id="landing-zones" data-tags="azure security">
-                <div class="post-meta"><span class="log-level">[DEBUG] LOG_ID: 0x03</span><span class="post-date">2026-10-05</span></div>
+                <div class="post-meta"><span class="log-level">[DEBUG] LOG_ID: 0x04</span><span class="post-date">2026-10-05</span></div>
                 <h2 class="post-title">Automated Azure Landing Zones &amp; Policy-as-Code Frameworks</h2>
                 <p class="post-excerpt">Managing scalable multi-subscription Azure environments using Terraform. Enforcing automated governance guardrails via Azure Policy and CI/CD pipelines.</p>
                 <div class="post-tags"><span class="tag">#azure</span> <span class="tag">#security</span></div>
                 <div class="click-hint">[Click to Read ↗]</div>
             </article>
             <article class="post-card" data-post-id="confidential-computing" data-tags="sovereignty security">
-                <div class="post-meta"><span class="log-level">[WARN] LOG_ID: 0x04</span><span class="post-date">2026-09-28</span></div>
+                <div class="post-meta"><span class="log-level">[WARN] LOG_ID: 0x05</span><span class="post-date">2026-09-28</span></div>
                 <h2 class="post-title">Confidential Computing: Securing AI Workloads and Sensitive Data</h2>
                 <p class="post-excerpt">How hardware-based enclaves (AMD SEV-SNP, Intel SGX) protect data not only at rest and in transit, but actively during processing in memory (data in use).</p>
                 <div class="post-tags"><span class="tag">#sovereignty</span> <span class="tag">#security</span></div>
@@ -301,13 +326,15 @@
             </div>
         </section>
 
-        <footer class="terminal-footer"><p>&copy; 2026 nextstopcloud.com // Gregor Otto Huber // <span class="xmas-badge">❄</span> Season's Greetings &amp; All systems nominal.</p></footer>
+        <footer class="terminal-footer">
+            <p>&copy; 2026 nextstopcloud.com // Gregor Otto Huber // <span class="xmas-badge">❄</span> Season's Greetings &amp; All systems nominal. <span style="opacity: 0.4;">|</span> <a href="#impressum" id="open-impressum" class="footer-legal-link">[Impressum]</a></p>
+        </footer>
     </div>
 
     <!-- Reader Modal -->
     <div class="modal-overlay" id="reader-modal">
         <div class="modal-container">
-            <div class="modal-header"><span>READER_SHELL_V1.0</span><button class="close-btn" id="close-modal">[ESC / CLOSE]</button></div>
+            <div class="modal-header"><span id="reader-modal-title">READER_SHELL_V1.1</span><button class="close-btn" id="close-modal">[ESC / CLOSE]</button></div>
             <div class="article-content" id="article-body" tabindex="0"></div>
         </div>
     </div>
@@ -334,28 +361,54 @@
         </div>
     </div>
 
-    <!-- Christmas Reindeer Run Game Modal (with DZ BANK Frankfurt Elements) -->
+    <!-- Christmas Reindeer Run Game Modal (Festive Winter & Cloud Edition) -->
     <div class="modal-overlay" id="xmas-modal">
         <div class="modal-container">
             <div class="modal-header">
-                <span><span class="xmas-badge">❄</span> RUDOLPH_RUNNER_V1.1 // FRA_WESTEND_EDITION</span>
+                <span><span class="xmas-badge">❄</span> RUDOLPH_RUNNER_V2.0 // WINTER_CLOUD_EDITION</span>
                 <button class="close-btn" id="close-xmas-modal">[ESC / CLOSE]</button>
             </div>
             <div class="game-hud">
-                <span>CONTROLS: <span class="highlight">[SPACE]</span> or <span class="highlight">[↑]</span> to Jump</span>
+                <span>CONTROLS: <span class="highlight">[SPACE]</span> / <span class="highlight">[↑]</span> Jump | Catch <span style="color: var(--xmas-gold);">4-Tile Gifts</span> (+25)</span>
                 <span>SCORE: <span class="highlight" id="xmas-score">0000</span> | BEST: <span class="xmas-badge" id="xmas-best">0000</span></span>
             </div>
             <div class="canvas-area" style="cursor: pointer;" id="xmas-canvas-wrap">
                 <canvas id="xmasCanvas" width="780" height="250"></canvas>
             </div>
             <div id="xmas-status" style="font-size: 0.85rem; color: var(--term-green-dim);">
-                Dodge the pine trees past the Frankfurt DZ BANK skyline! Press SPACE or UP ARROW to leap.
+                Dodge festive pine trees &amp; candy canes under the winter stars! Collect 4-color gift boxes for bonus points.
             </div>
         </div>
     </div>
 
     <script>
         const articlesData = {
+            "new-chapter-milestone": `
+                <h1>New Chapter at Microsoft &amp; 2,500 Followers on LinkedIn: Gratitude &amp; What’s Next</h1>
+                <p><strong>Author:</strong> Gregor Otto Huber | <strong>Date:</strong> 2026-12-06</p>
+                <hr style="border-color: #002b11; margin: 15px 0 25px 0;">
+
+                <h2>Booting into a New Chapter</h2>
+                <p>December 2026 marks a major milestone in my career: I officially started my new role as a <strong>Cloud Solution Architect at Microsoft</strong>, focusing on <strong>Sovereign Cloud, Cloud AI, Security</strong>, and regulated public-sector &amp; defense environments.</p>
+                <p>Joining a team that shapes the architectural backbone of digital sovereignty and secure enterprise AI in Germany is both a privilege and an exciting technical challenge. From hardware-enforced Confidential Computing to sovereign landing zones, the topics ahead sit right at the intersection of deep engineering and real-world impact.</p>
+
+                <h2>2,500 Followers on LinkedIn: Thank You!</h2>
+                <p>Right around the same time, my LinkedIn network crossed <strong>2,500 followers</strong>. For someone who shares candid architectural notes, lessons learned from real production environments, and zero corporate buzzword bingo, seeing this community grow organically means a lot.</p>
+                <ul>
+                    <li><strong>Honest Engineering Discussions:</strong> Thank you to everyone who comments, challenges assumptions, and shares their own perspectives on cloud architecture, FinOps, and security.</li>
+                    <li><strong>Support Across Transitions:</strong> Whether from past projects, university peers, or new colleagues—the warmth and encouragement over the past weeks have been genuinely overwhelming.</li>
+                </ul>
+
+                <h2>What to Expect Here Next</h2>
+                <p><code>nextstopcloud.com</code> will remain my personal engineering playground—a place for hands-on deep dives, interactive CLI experiments, and practical architecture patterns around Sovereign Cloud, Azure, and AI.</p>
+                <p>And because it’s December: type <code>christmas</code> in the terminal to try out the new festive <strong>Winter Cloud Edition</strong> of Rudolph Runner! 🎄</p>
+
+<pre>cloud@nextstopcloud:~# status --chapter
+Role:    Cloud Solution Architect @ Microsoft
+Focus:   Sovereign Cloud | Cloud AI | Security
+Network: 2,500+ LinkedIn Followers — Thank you!</pre>
+            `,
+
             "goodbye-dzbank": `
                 <h1>Goodbye DZ BANK: A Retrospective on Teamwork, Cloud Transformation &amp; Shared Milestones</h1>
                 <p><strong>Author:</strong> Gregor Otto Huber | <strong>Date:</strong> 2026-11-20</p>
@@ -402,7 +455,7 @@ Connection closed. See you on the next stop.</pre>
                 </ul>
 
                 <h2>2. Delos Cloud: The Sovereign Platform for Public Sector</h2>
-                <p>A essential component for German federal, state, and municipal entities is <strong>Delos Cloud</strong>. As an independent German IT provider, Delos Cloud operates a fully sovereign Microsoft cloud platform tailored to the public sector.</p>
+                <p>An essential component for German federal, state, and municipal entities is <strong>Delos Cloud</strong>. As an independent German IT provider, Delos Cloud operates a fully sovereign Microsoft cloud platform tailored to the public sector.</p>
                 <ul>
                     <li><strong>Operational Sovereignty:</strong> Operations are handled exclusively by security-cleared personnel located in Germany.</li>
                     <li><strong>BSI Compliance &amp; Security:</strong> Designed to fulfill rigorous specifications from the Federal Office for Information Security (BSI), IT-Grundschutz, and classified information standards.</li>
@@ -561,6 +614,36 @@ Connection closed. See you on the next stop.</pre>
 
                 <h2>Conclusion</h2>
                 <p>Confidential Computing establishes true <strong>Zero Trust in memory</strong>. It removes cloud provider access risks, enabling secure multiparty computation and confidential AI analytics in highly regulated global markets.</p>
+            `,
+
+            "impressum": `
+                <h1>Impressum</h1>
+                <p><strong>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</strong></p>
+                <hr style="border-color: #002b11; margin: 15px 0 20px 0;">
+
+                <p>
+                    <strong>Gregor Otto Huber</strong><br>
+                    Rödelheimer Str. 5<br>
+                    60487 Frankfurt am Main<br>
+                    Deutschland
+                </p>
+
+                <h2>Kontakt</h2>
+                <p>
+                    E-Mail: <a href="mailto:gregorottohuber@gmail.com" style="color: var(--term-green);">gregorottohuber@gmail.com</a>
+                </p>
+
+                <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+                <p>
+                    Gregor Otto Huber<br>
+                    Rödelheimer Str. 5<br>
+                    60487 Frankfurt am Main
+                </p>
+
+                <h2>Hinweis zu Markennamen &amp; Inhalten</h2>
+                <p style="font-size: 0.85rem; color: #a3e6be;">
+                    Alle Beiträge auf dieser Website spiegeln ausschließlich meine persönlichen technischen Erfahrungen und Meinungen wider. Genannte Produkt- und Unternehmensbezeichnungen sind Marken oder eingetragene Marken der jeweiligen Inhaber.
+                </p>
             `
         };
 
@@ -579,7 +662,7 @@ Connection closed. See you on the next stop.</pre>
             window.addEventListener("resize", resizeSnow);
 
             const glyphs = ["*", "·", "❄", "+"];
-            for (let i = 0; i < 42; i++) {
+            for (let i = 0; i < 46; i++) {
                 flakes.push({
                     x: Math.random() * window.innerWidth,
                     y: Math.random() * window.innerHeight,
@@ -587,7 +670,7 @@ Connection closed. See you on the next stop.</pre>
                     drift: (Math.random() - 0.5) * 0.4,
                     size: 10 + Math.floor(Math.random() * 6),
                     glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-                    alpha: 0.18 + Math.random() * 0.32
+                    alpha: 0.18 + Math.random() * 0.34
                 });
             }
 
@@ -628,11 +711,14 @@ Connection closed. See you on the next stop.</pre>
 
             const cliInput = document.getElementById("cli-input");
             const modal = document.getElementById("reader-modal");
+            const readerModalTitle = document.getElementById("reader-modal-title");
             const articleBody = document.getElementById("article-body");
             const closeModalBtn = document.getElementById("close-modal");
+            const openImpressumLink = document.getElementById("open-impressum");
 
             function openArticle(postId) {
                 if (articlesData[postId]) {
+                    readerModalTitle.textContent = (postId === "impressum") ? "LEGAL_NOTICE // DDG_§5" : "READER_SHELL_V1.1";
                     articleBody.innerHTML = articlesData[postId];
                     articleBody.scrollTop = 0;
                     modal.style.display = "flex";
@@ -651,6 +737,10 @@ Connection closed. See you on the next stop.</pre>
             }
 
             postCards.forEach(card => card.addEventListener("click", () => openArticle(card.getAttribute("data-post-id"))));
+            openImpressumLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                openArticle("impressum");
+            });
             closeModalBtn.addEventListener("click", closeModal);
             modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
@@ -685,7 +775,7 @@ Connection closed. See you on the next stop.</pre>
             closeAlgoBtn.addEventListener("click", closeAlgoModal);
             algoModal.addEventListener("click", (e) => { if (e.target === algoModal) closeAlgoModal(); });
 
-            // Christmas Reindeer Runner Game Logic (with subtle DZ BANK Frankfurt elements)
+            // Christmas Reindeer Runner Game Logic (Festive Winter & Cloud Edition)
             const xmasModal = document.getElementById("xmas-modal");
             const closeXmasBtn = document.getElementById("close-xmas-modal");
             const xmasCanvas = document.getElementById("xmasCanvas");
@@ -700,9 +790,22 @@ Connection closed. See you on the next stop.</pre>
             let bestScore = 0;
             let gameSpeed = 5.2;
             let spawnTimer = 0;
-            let nextSpawnIn = 75;
+            let nextSpawnIn = 72;
             let groundOffset = 0;
-            let trees = [];
+            let obstacles = [];
+            let gifts = [];
+            let bonusPopups = [];
+            let miniSnow = [];
+
+            for (let i = 0; i < 36; i++) {
+                miniSnow.push({
+                    x: Math.random() * 780,
+                    y: Math.random() * 206,
+                    r: 1 + Math.random() * 1.5,
+                    vy: 0.6 + Math.random() * 1.2,
+                    vx: -0.4 - Math.random() * 0.6
+                });
+            }
 
             const reindeer = {
                 x: 80,
@@ -711,7 +814,7 @@ Connection closed. See you on the next stop.</pre>
                 height: 36,
                 vy: 0,
                 gravity: 0.65,
-                jumpPower: -12.2,
+                jumpPower: -12.3,
                 groundY: 170,
                 isJumping: false,
                 legFrame: 0
@@ -722,13 +825,15 @@ Connection closed. See you on the next stop.</pre>
                 gameScore = 0;
                 gameSpeed = 5.2;
                 spawnTimer = 0;
-                nextSpawnIn = 70;
-                trees = [];
+                nextSpawnIn = 68;
+                obstacles = [];
+                gifts = [];
+                bonusPopups = [];
                 reindeer.y = reindeer.groundY;
                 reindeer.vy = 0;
                 reindeer.isJumping = false;
                 xmasScoreEl.textContent = "0000";
-                xmasStatusEl.textContent = "Running past the DZ BANK Frankfurt skyline... Press SPACE or ↑ to jump!";
+                xmasStatusEl.textContent = "Winter Cloud Run active! Press SPACE or ↑ to leap over trees & candy canes, catch 4-tile gifts (+25).";
             }
 
             function jumpReindeer() {
@@ -763,82 +868,101 @@ Connection closed. See you on the next stop.</pre>
             xmasModal.addEventListener("click", (e) => { if (e.target === xmasModal) closeXmasModal(); });
             document.getElementById("xmas-canvas-wrap").addEventListener("click", jumpReindeer);
 
-            function drawDZSkyline(ctx, floorY, offset) {
+            function drawWinterSkyline(ctx, floorY, offset) {
+                // Festive North Star & Moon in top-left sky
+                ctx.fillStyle = "rgba(255, 209, 102, 0.85)";
+                ctx.beginPath();
+                ctx.arc(62, 42, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#05080c";
+                ctx.beginPath();
+                ctx.arc(67, 39, 9, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Twinkling North Star
+                const pulse = 0.65 + 0.35 * Math.sin(offset * 0.05);
+                ctx.strokeStyle = `rgba(255, 209, 102, ${pulse})`;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(108, 26); ctx.lineTo(108, 42);
+                ctx.moveTo(100, 34); ctx.lineTo(116, 34);
+                ctx.stroke();
+
+                // Parallax Frankfurt Winter Skyline + Pixel Cloud Nodes
                 const cycle = 780;
-                const shift = (offset * 0.28) % cycle;
+                const shift = (offset * 0.26) % cycle;
 
                 for (let rep = 0; rep < 2; rep++) {
                     const baseX = rep * cycle - shift;
 
-                    // Westendstraße 1 (DZ BANK Tower with iconic crown)
-                    const towerX = baseX + 430;
-                    const towerW = 34;
-                    const towerH = 122;
-                    const towerTop = floorY - towerH;
-
-                    ctx.strokeStyle = "rgba(0, 179, 71, 0.28)";
-                    ctx.fillStyle = "rgba(0, 43, 17, 0.22)";
+                    // Abstract Frankfurt High-Rises + Messeturm Pyramid Spire
+                    ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+                    ctx.fillStyle = "rgba(10, 25, 41, 0.25)";
                     ctx.lineWidth = 1;
-                    ctx.fillRect(towerX, towerTop, towerW, towerH);
-                    ctx.strokeRect(towerX, towerTop, towerW, towerH);
 
-                    // Iconic Crown / Ray structure on top of Westendstraße 1
-                    ctx.strokeStyle = "rgba(255, 102, 0, 0.45)";
+                    // Messeturm-inspired silhouette
+                    const mtX = baseX + 410;
+                    ctx.fillRect(mtX, floorY - 115, 24, 115);
+                    ctx.strokeRect(mtX, floorY - 115, 24, 115);
                     ctx.beginPath();
-                    ctx.moveTo(towerX - 5, towerTop);
-                    ctx.lineTo(towerX + towerW + 5, towerTop);
-                    ctx.moveTo(towerX + 4, towerTop);
-                    ctx.lineTo(towerX - 4, towerTop - 12);
-                    ctx.moveTo(towerX + 12, towerTop);
-                    ctx.lineTo(towerX + 9, towerTop - 15);
-                    ctx.moveTo(towerX + 22, towerTop);
-                    ctx.lineTo(towerX + 25, towerTop - 15);
-                    ctx.moveTo(towerX + 30, towerTop);
-                    ctx.lineTo(towerX + 38, towerTop - 12);
+                    ctx.moveTo(mtX, floorY - 115);
+                    ctx.lineTo(mtX + 12, floorY - 134);
+                    ctx.lineTo(mtX + 24, floorY - 115);
                     ctx.stroke();
 
-                    // Tiny subtle "DZ" sign on tower facade
-                    ctx.fillStyle = "rgba(255, 102, 0, 0.55)";
-                    ctx.font = "bold 9px Fira Code";
-                    ctx.fillText("DZ", towerX + 11, towerTop + 16);
+                    // Neighboring towers with snow caps
+                    const towers = [
+                        { x: baseX + 170, w: 28, h: 68 },
+                        { x: baseX + 204, w: 24, h: 88 },
+                        { x: baseX + 372, w: 30, h: 82 },
+                        { x: baseX + 444, w: 32, h: 96 },
+                        { x: baseX + 484, w: 26, h: 62 }
+                    ];
+                    towers.forEach(tw => {
+                        ctx.strokeStyle = "rgba(0, 179, 71, 0.22)";
+                        ctx.strokeRect(tw.x, floorY - tw.h, tw.w, tw.h);
+                        // Subtle white snow roof cap
+                        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+                        ctx.fillRect(tw.x, floorY - tw.h, tw.w, 2);
+                    });
 
-                    // Neighboring City-Haus / Frankfurt high-rises silhouette
-                    ctx.strokeStyle = "rgba(0, 179, 71, 0.2)";
-                    ctx.strokeRect(baseX + 385, floorY - 78, 32, 78);
-                    ctx.strokeRect(baseX + 476, floorY - 65, 28, 65);
-                    ctx.strokeRect(baseX + 160, floorY - 58, 26, 58);
-                    ctx.strokeRect(baseX + 192, floorY - 82, 24, 82);
+                    // Floating Pixel Cloud above skyline
+                    const cx = baseX + 285;
+                    const cy = 54;
+                    ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+                    ctx.fillRect(cx, cy, 48, 12);
+                    ctx.fillRect(cx + 8, cy - 8, 30, 8);
+                    ctx.fillRect(cx + 16, cy - 13, 14, 5);
                 }
 
-                // Festive Pixel DZ BANK Badge in Top-Right Sky
-                const badgeX = 646;
-                const badgeY = 16;
+                // Festive 4-Tile Pixel Emblem & Holiday Greeting in Top-Right
+                const badgeX = 602;
+                const badgeY = 14;
                 ctx.fillStyle = "rgba(10, 14, 20, 0.85)";
-                ctx.fillRect(badgeX, badgeY, 118, 26);
-                ctx.strokeStyle = "rgba(255, 77, 77, 0.65)";
+                ctx.fillRect(badgeX, badgeY, 164, 26);
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
                 ctx.lineWidth = 1;
-                ctx.strokeRect(badgeX, badgeY, 118, 26);
+                ctx.strokeRect(badgeX, badgeY, 164, 26);
 
-                // Orange DZ square emblem + text
-                ctx.fillStyle = "#ff6600";
-                ctx.fillRect(badgeX + 7, badgeY + 6, 14, 14);
-                ctx.fillStyle = "#0a0e14";
-                ctx.font = "bold 9px Fira Code";
-                ctx.fillText("DZ", badgeX + 8.5, badgeY + 16);
+                // Classic 4-color retro window/tile square (non-trademarked geometric motif)
+                const tx = badgeX + 8;
+                const ty = badgeY + 6;
+                ctx.fillStyle = "#f25022"; ctx.fillRect(tx, ty, 6, 6);
+                ctx.fillStyle = "#7fba00"; ctx.fillRect(tx + 7, ty, 6, 6);
+                ctx.fillStyle = "#00a4ef"; ctx.fillRect(tx, ty + 7, 6, 6);
+                ctx.fillStyle = "#ffb900"; ctx.fillRect(tx + 7, ty + 7, 6, 6);
 
-                ctx.fillStyle = "#00ff66";
+                ctx.fillStyle = "#e2f8ff";
                 ctx.font = "bold 10px Fira Code";
-                ctx.fillText("DZ BANK ❄", badgeX + 27, badgeY + 17);
+                ctx.fillText("XMAS CLOUD 2.5K ❄", badgeX + 28, badgeY + 17);
             }
 
             function drawPineTree(ctx, x, groundY, h, w) {
                 const trunkW = Math.max(6, Math.floor(w * 0.24));
                 const trunkH = Math.max(8, Math.floor(h * 0.2));
-                // Trunk
                 ctx.fillStyle = "#00b347";
                 ctx.fillRect(x + (w - trunkW) / 2, groundY - trunkH, trunkW, trunkH);
 
-                // Three layered pine tiers
                 const treeTop = groundY - h;
                 const bodyH = h - trunkH;
                 ctx.fillStyle = "#00ff66";
@@ -856,16 +980,56 @@ Connection closed. See you on the next stop.</pre>
                     ctx.fill();
                 }
 
-                // Christmas Red & DZ Orange ornaments on tree
+                // Star on top of pine tree
+                ctx.fillStyle = "#ffd166";
+                ctx.fillRect(x + w / 2 - 2, treeTop - 4, 4, 4);
+
+                // Festive ornaments
                 ctx.fillStyle = "#ff4d4d";
                 ctx.beginPath();
-                ctx.arc(x + w * 0.42, groundY - h * 0.45, 2.5, 0, Math.PI * 2);
+                ctx.arc(x + w * 0.40, groundY - h * 0.44, 2.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.fillStyle = "#ff6600";
+                ctx.fillStyle = "#38bdf8";
                 ctx.beginPath();
-                ctx.arc(x + w * 0.58, groundY - h * 0.65, 2.2, 0, Math.PI * 2);
+                ctx.arc(x + w * 0.60, groundY - h * 0.64, 2.3, 0, Math.PI * 2);
                 ctx.fill();
+            }
+
+            function drawCandyCane(ctx, x, groundY, h, w) {
+                const stickW = 8;
+                const sx = x + (w - stickW) / 2;
+                const topY = groundY - h;
+
+                // White base
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(sx, topY + 6, stickW, h - 6);
+                ctx.fillRect(sx, topY, 16, 7);
+                ctx.fillRect(sx + 10, topY + 5, 6, 7);
+
+                // Red festive stripes
+                ctx.fillStyle = "#ff4d4d";
+                for (let sy = topY + 8; sy < groundY - 4; sy += 10) {
+                    ctx.fillRect(sx, sy, stickW, 4);
+                }
+                ctx.fillRect(sx + 4, topY, 5, 7);
+            }
+
+            function drawGiftBox(ctx, g) {
+                const s = g.size;
+                // 4-color retro cloud/holiday gift box
+                const half = s / 2;
+                ctx.fillStyle = "#f25022"; ctx.fillRect(g.x, g.y, half, half);
+                ctx.fillStyle = "#7fba00"; ctx.fillRect(g.x + half, g.y, half, half);
+                ctx.fillStyle = "#00a4ef"; ctx.fillRect(g.x, g.y + half, half, half);
+                ctx.fillStyle = "#ffb900"; ctx.fillRect(g.x + half, g.y + half, half, half);
+
+                // White ribbon cross & bow
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(g.x + half - 1, g.y, 2, s);
+                ctx.fillRect(g.x, g.y + half - 1, s, 2);
+                ctx.fillRect(g.x + half - 4, g.y - 3, 3, 3);
+                ctx.fillRect(g.x + half + 1, g.y - 3, 3, 3);
             }
 
             function drawReindeer(ctx, r) {
@@ -873,7 +1037,7 @@ Connection closed. See you on the next stop.</pre>
                 const y = r.y;
 
                 // Antlers
-                ctx.strokeStyle = "#00b347";
+                ctx.strokeStyle = "#ffd166";
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.moveTo(x + 22, y + 6);
@@ -894,8 +1058,8 @@ Connection closed. See you on the next stop.</pre>
                 ctx.fillStyle = "#00ff66";
                 ctx.fillRect(x, y + 14, 24, 12);
 
-                // Subtle DZ Orange Saddle Blanket on Reindeer
-                ctx.fillStyle = "#ff6600";
+                // Winter Cloud Blue Saddle Blanket
+                ctx.fillStyle = "#00a4ef";
                 ctx.fillRect(x + 6, y + 14, 10, 6);
 
                 // Neck & Head
@@ -903,10 +1067,16 @@ Connection closed. See you on the next stop.</pre>
                 ctx.fillRect(x + 18, y + 5, 8, 12);
                 ctx.fillRect(x + 20, y + 4, 14, 9);
 
+                // Festive Red Scarf fluttering behind neck
+                ctx.fillStyle = "#ff4d4d";
+                ctx.fillRect(x + 17, y + 12, 10, 3);
+                const scarfWave = Math.sin(r.legFrame * 0.3) * 2;
+                ctx.fillRect(x + 11, y + 12 + scarfWave, 6, 3);
+
                 // Glowing Red Nose (Rudolph!)
                 ctx.fillStyle = "#ff4d4d";
                 ctx.beginPath();
-                ctx.arc(x + 35, y + 8, 3.2, 0, Math.PI * 2);
+                ctx.arc(x + 35, y + 8, 3.3, 0, Math.PI * 2);
                 ctx.fill();
 
                 // Eye
@@ -929,20 +1099,32 @@ Connection closed. See you on the next stop.</pre>
                     xmasCtx.clearRect(0, 0, xmasCanvas.width, xmasCanvas.height);
                     const floorY = 206;
 
-                    // Subtle background stars
-                    xmasCtx.fillStyle = "rgba(0, 255, 102, 0.25)";
-                    for (let s = 0; s < 14; s++) {
-                        const sx = (s * 67 + Math.floor(groundOffset * 0.15)) % xmasCanvas.width;
-                        const sy = 20 + (s * 19) % 75;
+                    // Twinkling background stars
+                    xmasCtx.fillStyle = "rgba(226, 248, 255, 0.32)";
+                    for (let s = 0; s < 16; s++) {
+                        const sx = (s * 67 + Math.floor(groundOffset * 0.14)) % xmasCanvas.width;
+                        const sy = 18 + (s * 19) % 78;
                         xmasCtx.fillRect(xmasCanvas.width - sx, sy, 2, 2);
                     }
 
-                    // Parallax Frankfurt DZ BANK Skyline & Emblem
-                    drawDZSkyline(xmasCtx, floorY, groundOffset);
+                    // In-game falling snow
+                    xmasCtx.fillStyle = "rgba(255, 255, 255, 0.45)";
+                    miniSnow.forEach(fl => {
+                        xmasCtx.fillRect(fl.x, fl.y, fl.r, fl.r);
+                        if (!gameOver) {
+                            fl.y += fl.vy;
+                            fl.x += fl.vx - gameSpeed * 0.12;
+                            if (fl.y > floorY) { fl.y = 0; fl.x = Math.random() * xmasCanvas.width; }
+                            if (fl.x < 0) fl.x = xmasCanvas.width;
+                        }
+                    });
 
-                    // Ground line & scrolling snow dashes
-                    xmasCtx.strokeStyle = "#00b347";
-                    xmasCtx.lineWidth = 1.5;
+                    // Winter Skyline & 4-Tile Holiday Emblem
+                    drawWinterSkyline(xmasCtx, floorY, groundOffset);
+
+                    // Snow-covered ground line
+                    xmasCtx.strokeStyle = "#e2f8ff";
+                    xmasCtx.lineWidth = 2;
                     xmasCtx.beginPath();
                     xmasCtx.moveTo(0, floorY);
                     xmasCtx.lineTo(xmasCanvas.width, floorY);
@@ -951,7 +1133,9 @@ Connection closed. See you on the next stop.</pre>
                     xmasCtx.fillStyle = "#00b347";
                     for (let gx = - (groundOffset % 40); gx < xmasCanvas.width; gx += 40) {
                         xmasCtx.fillRect(gx, floorY + 7, 14, 2);
+                        xmasCtx.fillStyle = "#38bdf8";
                         xmasCtx.fillRect(gx + 22, floorY + 14, 6, 2);
+                        xmasCtx.fillStyle = "#00b347";
                     }
 
                     if (!gameOver) {
@@ -974,61 +1158,109 @@ Connection closed. See you on the next stop.</pre>
                             bestScore = displayScore;
                             xmasBestEl.textContent = String(bestScore).padStart(4, "0");
                         }
-                        gameSpeed = Math.min(11.5, 5.2 + displayScore * 0.004);
+                        gameSpeed = Math.min(11.5, 5.2 + displayScore * 0.0038);
 
-                        // Spawn pine trees
+                        // Spawn obstacles (Pine Trees or Candy Canes) & floating Gift Boxes
                         spawnTimer++;
                         if (spawnTimer >= nextSpawnIn) {
-                            const treeH = 34 + Math.floor(Math.random() * 24);
-                            const treeW = 24 + Math.floor(Math.random() * 10);
-                            trees.push({ x: xmasCanvas.width + 20, h: treeH, w: treeW });
+                            const isCandyCane = Math.random() < 0.35;
+                            if (isCandyCane) {
+                                obstacles.push({ type: "cane", x: xmasCanvas.width + 20, h: 36, w: 20 });
+                            } else {
+                                const treeH = 34 + Math.floor(Math.random() * 24);
+                                const treeW = 24 + Math.floor(Math.random() * 10);
+                                obstacles.push({ type: "tree", x: xmasCanvas.width + 20, h: treeH, w: treeW });
+                            }
+
+                            // Spawn collectible gift box mid-air between obstacles
+                            if (Math.random() < 0.55) {
+                                gifts.push({
+                                    x: xmasCanvas.width + 130,
+                                    y: 112 + Math.floor(Math.random() * 32),
+                                    size: 16
+                                });
+                            }
+
                             spawnTimer = 0;
-                            nextSpawnIn = Math.max(44, Math.floor(62 + Math.random() * 48 - gameSpeed * 2));
+                            nextSpawnIn = Math.max(46, Math.floor(64 + Math.random() * 46 - gameSpeed * 2));
                         }
 
-                        // Move trees & check collision
-                        for (let i = trees.length - 1; i >= 0; i--) {
-                            const t = trees[i];
-                            t.x -= gameSpeed;
+                        // Move & collect gifts
+                        for (let gIdx = gifts.length - 1; gIdx >= 0; gIdx--) {
+                            const g = gifts[gIdx];
+                            g.x -= gameSpeed;
 
-                            // Forgiving hitbox
+                            const rx1 = reindeer.x;
+                            const rx2 = reindeer.x + reindeer.width;
+                            const ry1 = reindeer.y;
+                            const ry2 = reindeer.y + reindeer.height;
+
+                            if (rx1 < g.x + g.size && rx2 > g.x && ry1 < g.y + g.size && ry2 > g.y) {
+                                gameScore += 25;
+                                bonusPopups.push({ x: g.x, y: g.y, alpha: 1.0 });
+                                gifts.splice(gIdx, 1);
+                                continue;
+                            }
+                            if (g.x + g.size < -20) gifts.splice(gIdx, 1);
+                        }
+
+                        // Move obstacles & check collision
+                        for (let i = obstacles.length - 1; i >= 0; i--) {
+                            const o = obstacles[i];
+                            o.x -= gameSpeed;
+
                             const pad = 6;
                             const rx1 = reindeer.x + pad;
                             const rx2 = reindeer.x + reindeer.width - pad;
                             const ry1 = reindeer.y + pad;
                             const ry2 = reindeer.y + reindeer.height - 2;
 
-                            const tx1 = t.x + 5;
-                            const tx2 = t.x + t.w - 5;
-                            const ty1 = floorY - t.h + 6;
+                            const tx1 = o.x + 5;
+                            const tx2 = o.x + o.w - 5;
+                            const ty1 = floorY - o.h + 6;
                             const ty2 = floorY;
 
                             if (rx1 < tx2 && rx2 > tx1 && ry1 < ty2 && ry2 > ty1) {
                                 gameOver = true;
-                                xmasStatusEl.innerHTML = `<span class="xmas-badge">CRASHED INTO A PINE TREE!</span> Final Score: <span class="highlight">${displayScore}</span> — Press <span class="highlight">[SPACE]</span> to play again.`;
+                                xmasStatusEl.innerHTML = `<span class="xmas-badge">HOLIDAY COLLISION!</span> Final Score: <span class="highlight">${Math.floor(gameScore)}</span> — Press <span class="highlight">[SPACE]</span> to run again.`;
                             }
 
-                            if (t.x + t.w < -20) {
-                                trees.splice(i, 1);
+                            if (o.x + o.w < -20) {
+                                obstacles.splice(i, 1);
                             }
                         }
                     }
 
-                    // Draw obstacles & player
-                    trees.forEach(t => drawPineTree(xmasCtx, t.x, floorY, t.h, t.w));
+                    // Draw gifts, obstacles, popups & player
+                    gifts.forEach(g => drawGiftBox(xmasCtx, g));
+                    obstacles.forEach(o => {
+                        if (o.type === "cane") drawCandyCane(xmasCtx, o.x, floorY, o.h, o.w);
+                        else drawPineTree(xmasCtx, o.x, floorY, o.h, o.w);
+                    });
                     drawReindeer(xmasCtx, reindeer);
+
+                    // Floating "+25" bonus popups
+                    for (let pIdx = bonusPopups.length - 1; pIdx >= 0; pIdx--) {
+                        const bp = bonusPopups[pIdx];
+                        xmasCtx.fillStyle = `rgba(255, 209, 102, ${bp.alpha})`;
+                        xmasCtx.font = "bold 12px Fira Code";
+                        xmasCtx.fillText("+25 ❄", bp.x, bp.y);
+                        bp.y -= 0.8;
+                        bp.alpha -= 0.025;
+                        if (bp.alpha <= 0) bonusPopups.splice(pIdx, 1);
+                    }
 
                     // Game Over Overlay Banner
                     if (gameOver) {
-                        xmasCtx.fillStyle = "rgba(10, 14, 20, 0.85)";
-                        xmasCtx.fillRect(210, 72, 360, 82);
-                        xmasCtx.strokeStyle = "#ff4d4d";
+                        xmasCtx.fillStyle = "rgba(10, 14, 20, 0.88)";
+                        xmasCtx.fillRect(205, 72, 370, 82);
+                        xmasCtx.strokeStyle = "#38bdf8";
                         xmasCtx.lineWidth = 1.5;
-                        xmasCtx.strokeRect(210, 72, 360, 82);
+                        xmasCtx.strokeRect(205, 72, 370, 82);
 
                         xmasCtx.fillStyle = "#ff4d4d";
-                        xmasCtx.font = "bold 16px Fira Code";
-                        xmasCtx.fillText("GAME OVER // TREE COLLISION", 252, 104);
+                        xmasCtx.font = "bold 15px Fira Code";
+                        xmasCtx.fillText("SEASON'S GREETINGS // GAME OVER", 232, 104);
 
                         xmasCtx.fillStyle = "#00ff66";
                         xmasCtx.font = "12px Fira Code";
@@ -1040,7 +1272,7 @@ Connection closed. See you on the next stop.</pre>
                 gameLoop();
             }
 
-            // Universal Keyboard Handler (ESC, Xmas Game Controls, Arrow Scrolling in Reader, 1-2-3 in Visualizer)
+            // Universal Keyboard Handler
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
                     closeModal();
@@ -1049,7 +1281,6 @@ Connection closed. See you on the next stop.</pre>
                     return;
                 }
 
-                // Controls inside Christmas Reindeer Game
                 if (xmasModal.style.display === "flex") {
                     if (e.code === "Space" || e.key === " " || e.key === "ArrowUp") {
                         e.preventDefault();
@@ -1061,7 +1292,6 @@ Connection closed. See you on the next stop.</pre>
                     return;
                 }
 
-                // Allow smooth keyboard scrolling inside open Reader Modal
                 if (modal.style.display === "flex") {
                     if (e.key === "ArrowDown") {
                         e.preventDefault();
@@ -1266,8 +1496,8 @@ Connection closed. See you on the next stop.</pre>
             let isBusy = false;
 
             const commands = {
-                help: "Available commands:<br>- <span class='highlight'>cat 0</span>: Read Goodbye DZ BANK Farewell Post<br>- <span class='highlight'>cat 1</span> .. <span class='highlight'>cat 4</span>: Read technical articles<br>- <span class='highlight'>christmas</span> (or <span class='highlight'>dzbank</span>): Play Rudolph Runner (FRA Westend Edition) ❄<br>- <span class='highlight'>install Gemini</span>: Install Gemini CLI<br>- <span class='highlight'>gemini</span> (or <span class='highlight'>npx @google/gemini-cli</span>): Launch Gemini CLI agent<br>- <span class='highlight'>algo</span>: Open Algorithm Visualizer (Hotkeys: 1, 2, 3)<br>- <span class='highlight'>terraform plan</span> (or <span class='highlight'>tf</span>): Run IaC check<br>- <span class='highlight'>istio</span>: Run Istio mTLS demo<br>- <span class='highlight'>kubectl get pods</span>: Show running Pods<br>- <span class='highlight'>ls</span>: List all posts<br>- <span class='highlight'>snow</span>: Toggle snowfall effect<br>- <span class='highlight'>linkedin</span>: Open LinkedIn<br>- <span class='highlight'>clear</span>: Clear terminal",
-                ls: "0x00: Goodbye DZ BANK Retrospective (cat 0)<br>0x01: Sovereign Cloud (cat 1)<br>0x02: Key Vault Power Platform (cat 2)<br>0x03: Landing Zones (cat 3)<br>0x04: Confidential Computing (cat 4)",
+                help: "Available commands:<br>- <span class='highlight'>cat 0</span>: New Chapter at Microsoft &amp; 2,500 Followers Milestone<br>- <span class='highlight'>cat 1</span> .. <span class='highlight'>cat 5</span>: Read technical &amp; career articles<br>- <span class='highlight'>christmas</span> (or <span class='highlight'>xmas</span> / <span class='highlight'>cloud</span>): Play Rudolph Runner v2.0 (Winter Cloud Edition) ❄<br>- <span class='highlight'>install Gemini</span>: Install Gemini CLI<br>- <span class='highlight'>gemini</span> (or <span class='highlight'>npx @google/gemini-cli</span>): Launch Gemini CLI agent<br>- <span class='highlight'>algo</span>: Open Algorithm Visualizer (Hotkeys: 1, 2, 3)<br>- <span class='highlight'>terraform plan</span> (or <span class='highlight'>tf</span>): Run IaC check<br>- <span class='highlight'>istio</span>: Run Istio mTLS demo<br>- <span class='highlight'>kubectl get pods</span>: Show running Pods<br>- <span class='highlight'>ls</span>: List all posts<br>- <span class='highlight'>snow</span>: Toggle snowfall effect<br>- <span class='highlight'>linkedin</span>: Open LinkedIn<br>- <span class='highlight'>impressum</span>: Show legal notice (§ 5 DDG)<br>- <span class='highlight'>clear</span>: Clear terminal",
+                ls: "0x00: New Chapter at Microsoft &amp; 2.5K Milestone (cat 0)<br>0x01: Goodbye DZ BANK Retrospective (cat 1)<br>0x02: Sovereign Cloud (cat 2)<br>0x03: Key Vault Power Platform (cat 3)<br>0x04: Landing Zones (cat 4)<br>0x05: Confidential Computing (cat 5)",
                 linkedin: "Redirecting to https://www.linkedin.com/in/gregor-otto-huber ..."
             };
 
@@ -1335,7 +1565,7 @@ Connection closed. See you on the next stop.</pre>
                 geminiMode = false;
                 cliPrompt.textContent = "root@nextstopcloud:~#";
                 cliPrompt.className = "prompt";
-                shellTitle.textContent = "cli_shell_v2.7.1";
+                shellTitle.textContent = "cli_shell_v2.8.0";
                 shellStatus.textContent = "STATUS: ONLINE";
                 shellStatus.style.color = "";
                 appendOutput("Session closed. Returned to standard bash shell.");
@@ -1374,16 +1604,18 @@ Connection closed. See you on the next stop.</pre>
                     if (el) el.remove();
 
                     let reply = "";
-                    if (lower.includes("dz") || lower.includes("bank") || lower.includes("goodbye")) {
-                        reply = "Gregor closed his chapter at DZ BANK on 2026-11-20 after years of joint cloud modernization, Google Cloud Workstations, Cloud Run, and Azure Landing Zones. Read the full retrospective via <span class='highlight'>cat 0</span>!";
+                    if (lower.includes("microsoft") || lower.includes("2500") || lower.includes("follower") || lower.includes("milestone")) {
+                        reply = "Gregor started his new chapter as a Cloud Solution Architect at Microsoft in December 2026 (focusing on Sovereign Cloud, Cloud AI & Security) and celebrated reaching 2,500 LinkedIn followers! Read more via <span class='highlight'>cat 0</span>.";
+                    } else if (lower.includes("dz") || lower.includes("bank") || lower.includes("goodbye")) {
+                        reply = "Gregor closed his chapter at DZ BANK in November 2026 after years of joint cloud modernization. Read the full retrospective via <span class='highlight'>cat 1</span>!";
                     } else if (lower.includes("sovereign") || lower.includes("delos") || lower.includes("bsi")) {
-                        reply = "Sovereign Cloud architectures in Germany combine regional data residency (e.g., Germany West Central), Customer-Managed Keys (CMK/DKE), and hardware-level Confidential Computing (AMD SEV-SNP) to meet strict BSI IT-Grundschutz standards. Check <span class='highlight'>cat 1</span> for the full deep-dive.";
+                        reply = "Sovereign Cloud architectures in Germany combine regional data residency (e.g., Germany West Central), Customer-Managed Keys (CMK/DKE), and hardware-level Confidential Computing (AMD SEV-SNP) to meet strict BSI IT-Grundschutz standards. Check <span class='highlight'>cat 2</span> for the full deep-dive.";
                     } else if (lower.includes("azure") || lower.includes("landing zone") || lower.includes("terraform")) {
-                        reply = "Automated Azure Landing Zones enforce governance at scale using Management Group hierarchies and Policy-as-Code via Terraform—preventing non-compliant deployments before they happen. Check <span class='highlight'>cat 3</span> for the Terraform blueprint.";
+                        reply = "Automated Azure Landing Zones enforce governance at scale using Management Group hierarchies and Policy-as-Code via Terraform—preventing non-compliant deployments before they happen. Check <span class='highlight'>cat 4</span> for the Terraform blueprint.";
                     } else if (lower.includes("istio") || lower.includes("mesh") || lower.includes("mtls")) {
                         reply = "Istio enforces Zero Trust inside Kubernetes clusters by injecting Envoy sidecars that handle automatic mTLS encryption and SPIFFE identity verification between microservices.";
                     } else if (lower.includes("who") || lower.includes("gregor") || lower.includes("author")) {
-                        reply = "This terminal portfolio is built and maintained by <span class='highlight'>Gregor Otto Huber</span>, focusing on Sovereign Cloud, Enterprise Cloud Architecture, Security, and AI.";
+                        reply = "This terminal portfolio is built and maintained by <span class='highlight'>Gregor Otto Huber</span>, Cloud Solution Architect focusing on Sovereign Cloud, Enterprise Cloud Architecture, Security, and AI.";
                     } else if (lower.includes("hello") || lower.includes("hi") || lower.includes("hallo")) {
                         reply = "Hello! I'm your simulated Gemini CLI agent inside nextstopcloud.com. Ask me about <span class='highlight'>Sovereign Cloud</span>, <span class='highlight'>Azure Landing Zones</span>, or <span class='highlight'>Istio</span>—or type <span class='highlight'>/quit</span> to go back.";
                     } else {
@@ -1497,9 +1729,12 @@ Connection closed. See you on the next stop.</pre>
 
                     if (lowerInput === "clear") {
                         cliOutput.innerHTML = "";
-                    } else if (lowerInput === "christmas" || lowerInput === "xmas" || lowerInput === "reindeer" || lowerInput === "dzbank" || lowerInput === "dz") {
+                    } else if (lowerInput === "christmas" || lowerInput === "xmas" || lowerInput === "reindeer" || lowerInput === "cloud" || lowerInput === "2500") {
                         openXmasModal();
-                        appendOutput("Launching Rudolph Runner (FRA Westend / DZ BANK Edition)... Use [SPACE] or [↑] to jump!");
+                        appendOutput("Launching Rudolph Runner v2.0 (Winter Cloud Edition)... Use [SPACE] or [↑] to jump!");
+                    } else if (lowerInput === "impressum" || lowerInput === "legal") {
+                        openArticle("impressum");
+                        appendOutput("Opening legal notice (§ 5 DDG)...");
                     } else if (lowerInput === "snow") {
                         snowEnabled = !snowEnabled;
                         appendOutput(`Winter snowfall effect: <span class="highlight">${snowEnabled ? "ENABLED ❄" : "DISABLED"}</span>`);
@@ -1535,7 +1770,14 @@ Connection closed. See you on the next stop.</pre>
                         appendOutput("Mock Terminal supports: <span class='highlight'>kubectl get pods</span> (flags: <span class='highlight'>-A</span>, <span class='highlight'>--all-namespaces</span>, <span class='highlight'>-o wide</span>).");
                     } else if (lowerInput.startsWith("cat ")) {
                         const num = lowerInput.split(" ")[1];
-                        const map = {"0":"goodbye-dzbank", "1":"sovereign-cloud", "2":"keyvault-powerplatform", "3":"landing-zones", "4":"confidential-computing"};
+                        const map = {
+                            "0": "new-chapter-milestone",
+                            "1": "goodbye-dzbank",
+                            "2": "sovereign-cloud",
+                            "3": "keyvault-powerplatform",
+                            "4": "landing-zones",
+                            "5": "confidential-computing"
+                        };
                         if(map[num]) { openArticle(map[num]); appendOutput(`Opening article 0x0${num} ...`); }
                         else { appendOutput("Article not found."); }
                     } else if (lowerInput === "linkedin") {
