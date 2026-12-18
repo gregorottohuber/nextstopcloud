@@ -82,12 +82,8 @@
             font-size: 0.8rem; color: var(--term-green-dim);
             margin-bottom: 15px; flex-wrap: wrap; gap: 10px;
         }
-        .xmas-badge {
-            color: var(--xmas-red);
-        }
-        .cloud-badge {
-            color: var(--cloud-blue);
-        }
+        .xmas-badge { color: var(--xmas-red); }
+        .cloud-badge { color: var(--cloud-blue); }
         .ascii-art {
             font-size: 0.62rem; line-height: 1.2;
             color: var(--term-green);
@@ -219,8 +215,8 @@
         .article-content pre { background-color: #05080c; border: 1px solid var(--term-dark-green); padding: 15px; overflow-x: auto; color: var(--term-green); font-family: var(--font-stack); font-size: 0.85rem; margin: 20px 0; }
 
         /* Algorithm Visualizer & Game Styles */
-        .algo-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
-        .algo-btn { background: transparent; border: 1px solid var(--term-green-dim); color: var(--term-green); padding: 5px 12px; cursor: pointer; font-family: var(--font-stack); font-size: 0.85rem; }
+        .algo-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
+        .algo-btn { background: transparent; border: 1px solid var(--term-green-dim); color: var(--term-green); padding: 5px 10px; cursor: pointer; font-family: var(--font-stack); font-size: 0.8rem; }
         .algo-btn:hover, .algo-btn.active { background-color: var(--term-green); color: var(--bg-color); }
         .canvas-area { border: 1px solid var(--term-dark-green); background-color: #05080c; width: 100%; height: 260px; position: relative; margin-bottom: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
         canvas { width: 100%; height: 100%; display: block; }
@@ -247,8 +243,8 @@
 
         <!-- 1. Interactive Terminal Shell -->
         <section class="interactive-terminal">
-            <div class="terminal-bar"><span class="terminal-title" id="shell-title">cli_shell_v2.8.0</span><span id="shell-status">STATUS: ONLINE</span></div>
-            <div class="terminal-body" id="cli-output"><p>Type <span class="highlight">'cat 0'</span> for New Chapter &amp; 2.5K Milestone, <span class="highlight">'christmas'</span> for Winter Cloud Runner ❄, or <span class="highlight">'help'</span>.</p></div>
+            <div class="terminal-bar"><span class="terminal-title" id="shell-title">cli_shell_v2.9.0</span><span id="shell-status">STATUS: ONLINE</span></div>
+            <div class="terminal-body" id="cli-output"><p>Type <span class="highlight">'cat 0'</span> for Copilot &amp; Microsoft Graph, <span class="highlight">'algo'</span> for System &amp; Algo Visualizer (1–5), <span class="highlight">'christmas'</span> for Winter Cloud Runner ❄, or <span class="highlight">'help'</span>.</p></div>
             <div class="cli-input-line"><span class="prompt" id="cli-prompt">root@nextstopcloud:~#</span><input type="text" id="cli-input" autofocus autocomplete="off" spellcheck="false"></div>
         </section>
 
@@ -257,6 +253,7 @@
         <nav class="tag-filter">
             <span class="filter-label">FILTER_TAGS:</span>
             <button class="tag-btn active" data-tag="all">[ALL]</button>
+            <button class="tag-btn" data-tag="ai">[#ai]</button>
             <button class="tag-btn" data-tag="milestone">[#milestone]</button>
             <button class="tag-btn" data-tag="sovereignty">[#sovereignty]</button>
             <button class="tag-btn" data-tag="azure">[#azure]</button>
@@ -265,43 +262,50 @@
         </nav>
 
         <main class="posts-grid" id="posts-container">
+            <article class="post-card" data-post-id="copilot-graph-ecosystem" data-tags="ai azure security">
+                <div class="post-meta"><span class="log-level" style="color: var(--cloud-blue);">[AI_LOG] LOG_ID: 0x00</span><span class="post-date">2026-12-18</span></div>
+                <h2 class="post-title">Beyond the Chat Box: Microsoft Copilot, Microsoft Graph &amp; Connected Services</h2>
+                <p class="post-excerpt">While working through AB-900, what stood out most wasn't just the language model—it's how Microsoft Graph, Entra ID, Purview, and M365 services tie together into one grounded, permission-aware ecosystem.</p>
+                <div class="post-tags"><span class="tag">#ai</span> <span class="tag">#azure</span> <span class="tag">#security</span> <span class="tag">#copilot</span></div>
+                <div class="click-hint">[Click to Read or type 'cat 0' ↗]</div>
+            </article>
             <article class="post-card" data-post-id="new-chapter-milestone" data-tags="milestone sovereignty azure">
-                <div class="post-meta"><span class="log-level" style="color: var(--cloud-blue);">[BOOT_LOG] LOG_ID: 0x00</span><span class="post-date">2026-12-06</span></div>
+                <div class="post-meta"><span class="log-level" style="color: var(--cloud-blue);">[BOOT_LOG] LOG_ID: 0x01</span><span class="post-date">2026-12-06</span></div>
                 <h2 class="post-title">New Chapter at Microsoft &amp; 2,500 Followers on LinkedIn: Gratitude &amp; What’s Next</h2>
                 <p class="post-excerpt">December marks the start of an exciting new journey as a Cloud Solution Architect at Microsoft—focusing on Sovereign Cloud, Cloud AI, and Security. Coinciding with reaching 2,500 followers on LinkedIn, here is a heartfelt thank you to this community.</p>
                 <div class="post-tags"><span class="tag">#milestone</span> <span class="tag">#sovereignty</span> <span class="tag">#azure</span> <span class="tag">#community</span></div>
-                <div class="click-hint">[Click to Read or type 'cat 0' ↗]</div>
+                <div class="click-hint">[Click to Read or type 'cat 1' ↗]</div>
             </article>
             <article class="post-card" data-post-id="goodbye-dzbank" data-tags="milestone">
-                <div class="post-meta"><span class="log-level" style="color: var(--xmas-red);">[EXIT_LOG] LOG_ID: 0x01</span><span class="post-date">2026-11-20</span></div>
+                <div class="post-meta"><span class="log-level" style="color: var(--xmas-red);">[EXIT_LOG] LOG_ID: 0x02</span><span class="post-date">2026-11-20</span></div>
                 <h2 class="post-title">Goodbye DZ BANK: A Retrospective on Teamwork, Cloud Transformation &amp; Shared Milestones</h2>
                 <p class="post-excerpt">Closing an extraordinary chapter after years of building, scaling, and modernizing enterprise cloud platforms together—a heartfelt thank you to the engineers, architects, and colleagues who made it all possible.</p>
                 <div class="post-tags"><span class="tag">#milestone</span> <span class="tag">#teamwork</span> <span class="tag">#platformengineering</span> <span class="tag">#thankyou</span></div>
-                <div class="click-hint">[Click to Read or type 'cat 1' ↗]</div>
+                <div class="click-hint">[Click to Read or type 'cat 2' ↗]</div>
             </article>
             <article class="post-card" data-post-id="sovereign-cloud" data-tags="sovereignty azure security">
-                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x02</span><span class="post-date">2026-10-24</span></div>
+                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x03</span><span class="post-date">2026-10-24</span></div>
                 <h2 class="post-title">Microsoft Sovereign Cloud in Germany: Architecture, Compliance &amp; Delos Cloud</h2>
                 <p class="post-excerpt">An analysis of Microsoft's cloud strategy for regulated enterprise industries in Germany. Examining data residency, Confidential Computing, and the strategic role of Delos Cloud for digital sovereignty.</p>
                 <div class="post-tags"><span class="tag">#sovereignty</span> <span class="tag">#azure</span> <span class="tag">#security</span></div>
                 <div class="click-hint">[Click to Read ↗]</div>
             </article>
             <article class="post-card" data-post-id="keyvault-powerplatform" data-tags="azure powerplatform security">
-                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x03</span><span class="post-date">2026-10-18</span></div>
+                <div class="post-meta"><span class="log-level">[INFO] LOG_ID: 0x04</span><span class="post-date">2026-10-18</span></div>
                 <h2 class="post-title">Azure Key Vault Integration in Microsoft Power Platform: Enterprise Secrets Management</h2>
                 <p class="post-excerpt">Securely managing connection strings and credentials in Power Apps &amp; Power Automate. How environment variables paired with Azure Key Vault eliminate secret sprawl in enterprise low-code environments.</p>
                 <div class="post-tags"><span class="tag">#azure</span> <span class="tag">#powerplatform</span> <span class="tag">#security</span></div>
                 <div class="click-hint">[Click to Read ↗]</div>
             </article>
             <article class="post-card" data-post-id="landing-zones" data-tags="azure security">
-                <div class="post-meta"><span class="log-level">[DEBUG] LOG_ID: 0x04</span><span class="post-date">2026-10-05</span></div>
+                <div class="post-meta"><span class="log-level">[DEBUG] LOG_ID: 0x05</span><span class="post-date">2026-10-05</span></div>
                 <h2 class="post-title">Automated Azure Landing Zones &amp; Policy-as-Code Frameworks</h2>
                 <p class="post-excerpt">Managing scalable multi-subscription Azure environments using Terraform. Enforcing automated governance guardrails via Azure Policy and CI/CD pipelines.</p>
                 <div class="post-tags"><span class="tag">#azure</span> <span class="tag">#security</span></div>
                 <div class="click-hint">[Click to Read ↗]</div>
             </article>
             <article class="post-card" data-post-id="confidential-computing" data-tags="sovereignty security">
-                <div class="post-meta"><span class="log-level">[WARN] LOG_ID: 0x05</span><span class="post-date">2026-09-28</span></div>
+                <div class="post-meta"><span class="log-level">[WARN] LOG_ID: 0x06</span><span class="post-date">2026-09-28</span></div>
                 <h2 class="post-title">Confidential Computing: Securing AI Workloads and Sensitive Data</h2>
                 <p class="post-excerpt">How hardware-based enclaves (AMD SEV-SNP, Intel SGX) protect data not only at rest and in transit, but actively during processing in memory (data in use).</p>
                 <div class="post-tags"><span class="tag">#sovereignty</span> <span class="tag">#security</span></div>
@@ -339,17 +343,19 @@
         </div>
     </div>
 
-    <!-- Algorithm Visualizer Modal -->
+    <!-- Algorithm & Systems Visualizer Modal -->
     <div class="modal-overlay" id="algo-modal">
         <div class="modal-container">
             <div class="modal-header">
-                <span>ALGORITHM_VISUALIZER_V1.0 (Keys: 1, 2, 3)</span>
+                <span>ALGORITHM_&_SYSTEMS_VISUALIZER_V2.0 (Keys: 1–5)</span>
                 <button class="close-btn" id="close-algo-modal">[ESC / CLOSE]</button>
             </div>
             <div class="algo-controls">
-                <button class="algo-btn active" id="btn-algo-lb">[1. Round-Robin Load Balancer]</button>
-                <button class="algo-btn" id="btn-algo-sort">[2. QuickSort / Array Alignment]</button>
-                <button class="algo-btn" id="btn-algo-mesh">[3. Service Mesh Pathfinding]</button>
+                <button class="algo-btn active" id="btn-algo-lb">[1. Round-Robin LB]</button>
+                <button class="algo-btn" id="btn-algo-sort">[2. Bubble Sort]</button>
+                <button class="algo-btn" id="btn-algo-search">[3. Binary Search]</button>
+                <button class="algo-btn" id="btn-algo-mesh">[4. Service Mesh]</button>
+                <button class="algo-btn" id="btn-algo-syscall">[5. System Call]</button>
                 <button class="algo-btn" id="btn-algo-play" style="margin-left:auto;">▶ Play / Pause</button>
             </div>
             <div class="canvas-area">
@@ -361,7 +367,7 @@
         </div>
     </div>
 
-    <!-- Christmas Reindeer Run Game Modal (Festive Winter & Cloud Edition) -->
+    <!-- Christmas Reindeer Run Game Modal -->
     <div class="modal-overlay" id="xmas-modal">
         <div class="modal-container">
             <div class="modal-header">
@@ -383,6 +389,40 @@
 
     <script>
         const articlesData = {
+            "copilot-graph-ecosystem": `
+                <h1>Beyond the Chat Box: Microsoft Copilot, Microsoft Graph &amp; Connected Services</h1>
+                <p><strong>Author:</strong> Gregor Otto Huber | <strong>Date:</strong> 2026-12-18</p>
+                <hr style="border-color: #002b11; margin: 15px 0 25px 0;">
+
+                <h2>It’s Not Just Another Prompt Window</h2>
+                <p>While working my way through the <strong>AB-900 (Microsoft 365 &amp; AI Fundamentals)</strong> curriculum, one thing stood out far more than any single AI feature: the real power isn’t the language model itself—it’s how deeply <strong>Microsoft Copilot</strong> connects existing enterprise services under the hood.</p>
+
+                <h2>Microsoft Graph: The Grounding Layer</h2>
+                <p>A standalone LLM can write great prose, but it has no idea what your team actually decided in yesterday’s meeting or which architecture diagram lives in your SharePoint site. That gap is closed by <strong>Microsoft Graph</strong>:</p>
+                <ul>
+                    <li><strong>Unified Context:</strong> Graph maps relationships across emails, calendars, Teams chats, SharePoint files, OneDrive documents, and user profiles.</li>
+                    <li><strong>Semantic Index &amp; Grounding:</strong> Before Copilot generates an answer, it queries Graph to pull strictly relevant, permission-trimmed context—grounding the prompt in real organizational data.</li>
+                    <li><strong>Zero-Trust by Design:</strong> Copilot inherits your existing <strong>Microsoft Entra ID</strong> permissions and <strong>Purview</strong> sensitivity labels. It can never surface a file the user isn’t already allowed to read.</li>
+                </ul>
+
+                <h2>When Services Start Working Together</h2>
+                <p>What fascinates me most is the orchestration across the ecosystem:</p>
+<pre>[ User Prompt in Teams / Outlook ]
+                │
+                ▼
+     [ Microsoft Graph API ]  ◄── Permissions (Entra ID) &amp; Labels (Purview)
+                │
+                ▼
+   [ LLM / Grounded Reasoning ]
+                │
+                ▼
+[ Actionable Output: Word / Loop / Power Automate / Azure ]</pre>
+                <p>Whether summarizing a thread in Teams, pulling numbers from an Excel sheet in OneDrive, or triggering a follow-up workflow via Power Automate—it stops feeling like isolated apps and starts feeling like one cohesive platform.</p>
+
+                <h2>Key Takeaway</h2>
+                <p>Understanding AI in the enterprise today is less about memorizing prompt tricks and much more about understanding <strong>data topology, identity, and service integration</strong>. Learning these mechanics from the ground up is genuinely fun—and we’re only scratching the surface.</p>
+            `,
+
             "new-chapter-milestone": `
                 <h1>New Chapter at Microsoft &amp; 2,500 Followers on LinkedIn: Gratitude &amp; What’s Next</h1>
                 <p><strong>Author:</strong> Gregor Otto Huber | <strong>Date:</strong> 2026-12-06</p>
@@ -742,7 +782,7 @@ Connection closed. See you on the next stop.</pre>
             closeModalBtn.addEventListener("click", closeModal);
             modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
-            // Algorithm Visualizer Logic
+            // Algorithm & Systems Visualizer Logic
             const algoModal = document.getElementById("algo-modal");
             const closeAlgoBtn = document.getElementById("close-algo-modal");
             const canvas = document.getElementById("algoCanvas");
@@ -754,10 +794,20 @@ Connection closed. See you on the next stop.</pre>
             let isPlaying = true;
             let stepCounter = 0;
 
-            function openAlgoModal() {
+            function openAlgoModal(initialAlgo) {
                 algoModal.style.display = "flex";
                 document.body.style.overflow = "hidden";
                 if (document.activeElement) document.activeElement.blur();
+                if (initialAlgo) {
+                    const btnMap = {
+                        lb: "btn-algo-lb",
+                        sort: "btn-algo-sort",
+                        search: "btn-algo-search",
+                        mesh: "btn-algo-mesh",
+                        syscall: "btn-algo-syscall"
+                    };
+                    if (btnMap[initialAlgo]) document.getElementById(btnMap[initialAlgo]).click();
+                }
                 startAlgoAnimation();
             }
 
@@ -773,7 +823,7 @@ Connection closed. See you on the next stop.</pre>
             closeAlgoBtn.addEventListener("click", closeAlgoModal);
             algoModal.addEventListener("click", (e) => { if (e.target === algoModal) closeAlgoModal(); });
 
-            // Christmas Reindeer Runner Game Logic (Festive Winter & Cloud Edition)
+            // Christmas Reindeer Runner Game Logic
             const xmasModal = document.getElementById("xmas-modal");
             const closeXmasBtn = document.getElementById("close-xmas-modal");
             const xmasCanvas = document.getElementById("xmasCanvas");
@@ -806,16 +856,9 @@ Connection closed. See you on the next stop.</pre>
             }
 
             const reindeer = {
-                x: 80,
-                y: 170,
-                width: 34,
-                height: 36,
-                vy: 0,
-                gravity: 0.65,
-                jumpPower: -12.3,
-                groundY: 170,
-                isJumping: false,
-                legFrame: 0
+                x: 80, y: 170, width: 34, height: 36,
+                vy: 0, gravity: 0.65, jumpPower: -12.3,
+                groundY: 170, isJumping: false, legFrame: 0
             };
 
             function resetXmasGame() {
@@ -835,10 +878,7 @@ Connection closed. See you on the next stop.</pre>
             }
 
             function jumpReindeer() {
-                if (gameOver) {
-                    resetXmasGame();
-                    return;
-                }
+                if (gameOver) { resetXmasGame(); return; }
                 if (!reindeer.isJumping) {
                     reindeer.vy = reindeer.jumpPower;
                     reindeer.isJumping = true;
@@ -867,17 +907,11 @@ Connection closed. See you on the next stop.</pre>
             document.getElementById("xmas-canvas-wrap").addEventListener("click", jumpReindeer);
 
             function drawWinterSkyline(ctx, floorY, offset) {
-                // Festive North Star & Moon in top-left sky
                 ctx.fillStyle = "rgba(255, 209, 102, 0.85)";
-                ctx.beginPath();
-                ctx.arc(62, 42, 11, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(62, 42, 11, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = "#05080c";
-                ctx.beginPath();
-                ctx.arc(67, 39, 9, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(67, 39, 9, 0, Math.PI * 2); ctx.fill();
 
-                // Twinkling North Star
                 const pulse = 0.65 + 0.35 * Math.sin(offset * 0.05);
                 ctx.strokeStyle = `rgba(255, 209, 102, ${pulse})`;
                 ctx.lineWidth = 1.5;
@@ -886,19 +920,15 @@ Connection closed. See you on the next stop.</pre>
                 ctx.moveTo(100, 34); ctx.lineTo(116, 34);
                 ctx.stroke();
 
-                // Parallax Frankfurt Winter Skyline + Pixel Cloud Nodes
                 const cycle = 780;
                 const shift = (offset * 0.26) % cycle;
 
                 for (let rep = 0; rep < 2; rep++) {
                     const baseX = rep * cycle - shift;
-
-                    // Abstract Frankfurt High-Rises + Messeturm Pyramid Spire
                     ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
                     ctx.fillStyle = "rgba(10, 25, 41, 0.25)";
                     ctx.lineWidth = 1;
 
-                    // Messeturm-inspired silhouette
                     const mtX = baseX + 410;
                     ctx.fillRect(mtX, floorY - 115, 24, 115);
                     ctx.strokeRect(mtX, floorY - 115, 24, 115);
@@ -908,7 +938,6 @@ Connection closed. See you on the next stop.</pre>
                     ctx.lineTo(mtX + 24, floorY - 115);
                     ctx.stroke();
 
-                    // Neighboring towers with snow caps
                     const towers = [
                         { x: baseX + 170, w: 28, h: 68 },
                         { x: baseX + 204, w: 24, h: 88 },
@@ -919,32 +948,25 @@ Connection closed. See you on the next stop.</pre>
                     towers.forEach(tw => {
                         ctx.strokeStyle = "rgba(0, 179, 71, 0.22)";
                         ctx.strokeRect(tw.x, floorY - tw.h, tw.w, tw.h);
-                        // Subtle white snow roof cap
                         ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
                         ctx.fillRect(tw.x, floorY - tw.h, tw.w, 2);
                     });
 
-                    // Floating Pixel Cloud above skyline
-                    const cx = baseX + 285;
-                    const cy = 54;
+                    const cx = baseX + 285, cy = 54;
                     ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
                     ctx.fillRect(cx, cy, 48, 12);
                     ctx.fillRect(cx + 8, cy - 8, 30, 8);
                     ctx.fillRect(cx + 16, cy - 13, 14, 5);
                 }
 
-                // Festive 4-Tile Pixel Emblem & Holiday Greeting in Top-Right
-                const badgeX = 602;
-                const badgeY = 14;
+                const badgeX = 602, badgeY = 14;
                 ctx.fillStyle = "rgba(10, 14, 20, 0.85)";
                 ctx.fillRect(badgeX, badgeY, 164, 26);
                 ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
                 ctx.lineWidth = 1;
                 ctx.strokeRect(badgeX, badgeY, 164, 26);
 
-                // Classic 4-color retro window/tile square (non-trademarked geometric motif)
-                const tx = badgeX + 8;
-                const ty = badgeY + 6;
+                const tx = badgeX + 8, ty = badgeY + 6;
                 ctx.fillStyle = "#f25022"; ctx.fillRect(tx, ty, 6, 6);
                 ctx.fillStyle = "#7fba00"; ctx.fillRect(tx + 7, ty, 6, 6);
                 ctx.fillStyle = "#00a4ef"; ctx.fillRect(tx, ty + 7, 6, 6);
@@ -969,7 +991,6 @@ Connection closed. See you on the next stop.</pre>
                     const tierBottom = treeTop + (tier + 1.35) * (bodyH * 0.34);
                     const tierHalfW = (w * 0.28) + tier * (w * 0.12);
                     const cx = x + w / 2;
-
                     ctx.beginPath();
                     ctx.moveTo(cx, tierTop);
                     ctx.lineTo(cx - tierHalfW, Math.min(groundY - trunkH, tierBottom));
@@ -978,51 +999,33 @@ Connection closed. See you on the next stop.</pre>
                     ctx.fill();
                 }
 
-                // Star on top of pine tree
                 ctx.fillStyle = "#ffd166";
                 ctx.fillRect(x + w / 2 - 2, treeTop - 4, 4, 4);
-
-                // Festive ornaments
                 ctx.fillStyle = "#ff4d4d";
-                ctx.beginPath();
-                ctx.arc(x + w * 0.40, groundY - h * 0.44, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-
+                ctx.beginPath(); ctx.arc(x + w * 0.40, groundY - h * 0.44, 2.5, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = "#38bdf8";
-                ctx.beginPath();
-                ctx.arc(x + w * 0.60, groundY - h * 0.64, 2.3, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(x + w * 0.60, groundY - h * 0.64, 2.3, 0, Math.PI * 2); ctx.fill();
             }
 
             function drawCandyCane(ctx, x, groundY, h, w) {
                 const stickW = 8;
                 const sx = x + (w - stickW) / 2;
                 const topY = groundY - h;
-
-                // White base
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(sx, topY + 6, stickW, h - 6);
                 ctx.fillRect(sx, topY, 16, 7);
                 ctx.fillRect(sx + 10, topY + 5, 6, 7);
-
-                // Red festive stripes
                 ctx.fillStyle = "#ff4d4d";
-                for (let sy = topY + 8; sy < groundY - 4; sy += 10) {
-                    ctx.fillRect(sx, sy, stickW, 4);
-                }
+                for (let sy = topY + 8; sy < groundY - 4; sy += 10) ctx.fillRect(sx, sy, stickW, 4);
                 ctx.fillRect(sx + 4, topY, 5, 7);
             }
 
             function drawGiftBox(ctx, g) {
-                const s = g.size;
-                // 4-color retro cloud/holiday gift box
-                const half = s / 2;
+                const s = g.size, half = s / 2;
                 ctx.fillStyle = "#f25022"; ctx.fillRect(g.x, g.y, half, half);
                 ctx.fillStyle = "#7fba00"; ctx.fillRect(g.x + half, g.y, half, half);
                 ctx.fillStyle = "#00a4ef"; ctx.fillRect(g.x, g.y + half, half, half);
                 ctx.fillStyle = "#ffb900"; ctx.fillRect(g.x + half, g.y + half, half, half);
-
-                // White ribbon cross & bow
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(g.x + half - 1, g.y, 2, s);
                 ctx.fillRect(g.x, g.y + half - 1, s, 2);
@@ -1031,57 +1034,29 @@ Connection closed. See you on the next stop.</pre>
             }
 
             function drawReindeer(ctx, r) {
-                const x = r.x;
-                const y = r.y;
-
-                // Antlers
-                ctx.strokeStyle = "#ffd166";
-                ctx.lineWidth = 2;
+                const x = r.x, y = r.y;
+                ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(x + 22, y + 6);
-                ctx.lineTo(x + 20, y - 6);
-                ctx.moveTo(x + 20, y - 2);
-                ctx.lineTo(x + 15, y - 5);
-                ctx.moveTo(x + 25, y + 6);
-                ctx.lineTo(x + 27, y - 7);
-                ctx.moveTo(x + 27, y - 2);
-                ctx.lineTo(x + 32, y - 5);
+                ctx.moveTo(x + 22, y + 6); ctx.lineTo(x + 20, y - 6);
+                ctx.moveTo(x + 20, y - 2); ctx.lineTo(x + 15, y - 5);
+                ctx.moveTo(x + 25, y + 6); ctx.lineTo(x + 27, y - 7);
+                ctx.moveTo(x + 27, y - 2); ctx.lineTo(x + 32, y - 5);
                 ctx.stroke();
 
-                // Tail
-                ctx.fillStyle = "#ffffff";
-                ctx.fillRect(x - 3, y + 14, 4, 4);
+                ctx.fillStyle = "#ffffff"; ctx.fillRect(x - 3, y + 14, 4, 4);
+                ctx.fillStyle = "#00ff66"; ctx.fillRect(x, y + 14, 24, 12);
+                ctx.fillStyle = "#00a4ef"; ctx.fillRect(x + 6, y + 14, 10, 6);
+                ctx.fillStyle = "#00ff66"; ctx.fillRect(x + 18, y + 5, 8, 12); ctx.fillRect(x + 20, y + 4, 14, 9);
 
-                // Body
-                ctx.fillStyle = "#00ff66";
-                ctx.fillRect(x, y + 14, 24, 12);
-
-                // Winter Cloud Blue Saddle Blanket
-                ctx.fillStyle = "#00a4ef";
-                ctx.fillRect(x + 6, y + 14, 10, 6);
-
-                // Neck & Head
-                ctx.fillStyle = "#00ff66";
-                ctx.fillRect(x + 18, y + 5, 8, 12);
-                ctx.fillRect(x + 20, y + 4, 14, 9);
-
-                // Festive Red Scarf fluttering behind neck
                 ctx.fillStyle = "#ff4d4d";
                 ctx.fillRect(x + 17, y + 12, 10, 3);
                 const scarfWave = Math.sin(r.legFrame * 0.3) * 2;
                 ctx.fillRect(x + 11, y + 12 + scarfWave, 6, 3);
 
-                // Glowing Red Nose (Rudolph!)
                 ctx.fillStyle = "#ff4d4d";
-                ctx.beginPath();
-                ctx.arc(x + 35, y + 8, 3.3, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(x + 35, y + 8, 3.3, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#0a0e14"; ctx.fillRect(x + 26, y + 6, 2, 2);
 
-                // Eye
-                ctx.fillStyle = "#0a0e14";
-                ctx.fillRect(x + 26, y + 6, 2, 2);
-
-                // Animated Legs
                 ctx.fillStyle = "#00ff66";
                 const stride = r.isJumping ? 3 : Math.sin(r.legFrame * 0.35) * 4;
                 ctx.fillRect(x + 3 + stride, y + 26, 3, 10);
@@ -1092,12 +1067,10 @@ Connection closed. See you on the next stop.</pre>
 
             function startXmasLoop() {
                 if (xmasAnimId) cancelAnimationFrame(xmasAnimId);
-
                 function gameLoop() {
                     xmasCtx.clearRect(0, 0, xmasCanvas.width, xmasCanvas.height);
                     const floorY = 206;
 
-                    // Twinkling background stars
                     xmasCtx.fillStyle = "rgba(226, 248, 255, 0.32)";
                     for (let s = 0; s < 16; s++) {
                         const sx = (s * 67 + Math.floor(groundOffset * 0.14)) % xmasCanvas.width;
@@ -1105,7 +1078,6 @@ Connection closed. See you on the next stop.</pre>
                         xmasCtx.fillRect(xmasCanvas.width - sx, sy, 2, 2);
                     }
 
-                    // In-game falling snow
                     xmasCtx.fillStyle = "rgba(255, 255, 255, 0.45)";
                     miniSnow.forEach(fl => {
                         xmasCtx.fillRect(fl.x, fl.y, fl.r, fl.r);
@@ -1117,27 +1089,19 @@ Connection closed. See you on the next stop.</pre>
                         }
                     });
 
-                    // Winter Skyline & 4-Tile Holiday Emblem
                     drawWinterSkyline(xmasCtx, floorY, groundOffset);
 
-                    // Snow-covered ground line
-                    xmasCtx.strokeStyle = "#e2f8ff";
-                    xmasCtx.lineWidth = 2;
-                    xmasCtx.beginPath();
-                    xmasCtx.moveTo(0, floorY);
-                    xmasCtx.lineTo(xmasCanvas.width, floorY);
-                    xmasCtx.stroke();
+                    xmasCtx.strokeStyle = "#e2f8ff"; xmasCtx.lineWidth = 2;
+                    xmasCtx.beginPath(); xmasCtx.moveTo(0, floorY); xmasCtx.lineTo(xmasCanvas.width, floorY); xmasCtx.stroke();
 
                     xmasCtx.fillStyle = "#00b347";
-                    for (let gx = - (groundOffset % 40); gx < xmasCanvas.width; gx += 40) {
+                    for (let gx = -(groundOffset % 40); gx < xmasCanvas.width; gx += 40) {
                         xmasCtx.fillRect(gx, floorY + 7, 14, 2);
-                        xmasCtx.fillStyle = "#38bdf8";
-                        xmasCtx.fillRect(gx + 22, floorY + 14, 6, 2);
+                        xmasCtx.fillStyle = "#38bdf8"; xmasCtx.fillRect(gx + 22, floorY + 14, 6, 2);
                         xmasCtx.fillStyle = "#00b347";
                     }
 
                     if (!gameOver) {
-                        // Physics
                         reindeer.vy += reindeer.gravity;
                         reindeer.y += reindeer.vy;
                         if (reindeer.y >= reindeer.groundY) {
@@ -1148,7 +1112,6 @@ Connection closed. See you on the next stop.</pre>
                         reindeer.legFrame++;
                         groundOffset += gameSpeed;
 
-                        // Score & progressive speed
                         gameScore += 0.25;
                         const displayScore = Math.floor(gameScore);
                         xmasScoreEl.textContent = String(displayScore).padStart(4, "0");
@@ -1158,42 +1121,19 @@ Connection closed. See you on the next stop.</pre>
                         }
                         gameSpeed = Math.min(11.5, 5.2 + displayScore * 0.0038);
 
-                        // Spawn obstacles (Pine Trees or Candy Canes) & floating Gift Boxes
                         spawnTimer++;
                         if (spawnTimer >= nextSpawnIn) {
-                            const isCandyCane = Math.random() < 0.35;
-                            if (isCandyCane) {
-                                obstacles.push({ type: "cane", x: xmasCanvas.width + 20, h: 36, w: 20 });
-                            } else {
-                                const treeH = 34 + Math.floor(Math.random() * 24);
-                                const treeW = 24 + Math.floor(Math.random() * 10);
-                                obstacles.push({ type: "tree", x: xmasCanvas.width + 20, h: treeH, w: treeW });
-                            }
+                            if (Math.random() < 0.35) obstacles.push({ type: "cane", x: xmasCanvas.width + 20, h: 36, w: 20 });
+                            else obstacles.push({ type: "tree", x: xmasCanvas.width + 20, h: 34 + Math.floor(Math.random() * 24), w: 24 + Math.floor(Math.random() * 10) });
 
-                            // Spawn collectible gift box mid-air between obstacles
-                            if (Math.random() < 0.55) {
-                                gifts.push({
-                                    x: xmasCanvas.width + 130,
-                                    y: 112 + Math.floor(Math.random() * 32),
-                                    size: 16
-                                });
-                            }
-
+                            if (Math.random() < 0.55) gifts.push({ x: xmasCanvas.width + 130, y: 112 + Math.floor(Math.random() * 32), size: 16 });
                             spawnTimer = 0;
                             nextSpawnIn = Math.max(46, Math.floor(64 + Math.random() * 46 - gameSpeed * 2));
                         }
 
-                        // Move & collect gifts
                         for (let gIdx = gifts.length - 1; gIdx >= 0; gIdx--) {
-                            const g = gifts[gIdx];
-                            g.x -= gameSpeed;
-
-                            const rx1 = reindeer.x;
-                            const rx2 = reindeer.x + reindeer.width;
-                            const ry1 = reindeer.y;
-                            const ry2 = reindeer.y + reindeer.height;
-
-                            if (rx1 < g.x + g.size && rx2 > g.x && ry1 < g.y + g.size && ry2 > g.y) {
+                            const g = gifts[gIdx]; g.x -= gameSpeed;
+                            if (reindeer.x < g.x + g.size && reindeer.x + reindeer.width > g.x && reindeer.y < g.y + g.size && reindeer.y + reindeer.height > g.y) {
                                 gameScore += 25;
                                 bonusPopups.push({ x: g.x, y: g.y, alpha: 1.0 });
                                 gifts.splice(gIdx, 1);
@@ -1202,66 +1142,37 @@ Connection closed. See you on the next stop.</pre>
                             if (g.x + g.size < -20) gifts.splice(gIdx, 1);
                         }
 
-                        // Move obstacles & check collision
                         for (let i = obstacles.length - 1; i >= 0; i--) {
-                            const o = obstacles[i];
-                            o.x -= gameSpeed;
-
-                            const pad = 6;
-                            const rx1 = reindeer.x + pad;
-                            const rx2 = reindeer.x + reindeer.width - pad;
-                            const ry1 = reindeer.y + pad;
-                            const ry2 = reindeer.y + reindeer.height - 2;
-
-                            const tx1 = o.x + 5;
-                            const tx2 = o.x + o.w - 5;
-                            const ty1 = floorY - o.h + 6;
-                            const ty2 = floorY;
-
-                            if (rx1 < tx2 && rx2 > tx1 && ry1 < ty2 && ry2 > ty1) {
+                            const o = obstacles[i]; o.x -= gameSpeed;
+                            if (reindeer.x + 6 < o.x + o.w - 5 && reindeer.x + reindeer.width - 6 > o.x + 5 && reindeer.y + 6 < floorY && reindeer.y + reindeer.height - 2 > floorY - o.h + 6) {
                                 gameOver = true;
                                 xmasStatusEl.innerHTML = `<span class="xmas-badge">HOLIDAY COLLISION!</span> Final Score: <span class="highlight">${Math.floor(gameScore)}</span> — Press <span class="highlight">[SPACE]</span> to run again.`;
                             }
-
-                            if (o.x + o.w < -20) {
-                                obstacles.splice(i, 1);
-                            }
+                            if (o.x + o.w < -20) obstacles.splice(i, 1);
                         }
                     }
 
-                    // Draw gifts, obstacles, popups & player
                     gifts.forEach(g => drawGiftBox(xmasCtx, g));
-                    obstacles.forEach(o => {
-                        if (o.type === "cane") drawCandyCane(xmasCtx, o.x, floorY, o.h, o.w);
-                        else drawPineTree(xmasCtx, o.x, floorY, o.h, o.w);
-                    });
+                    obstacles.forEach(o => o.type === "cane" ? drawCandyCane(xmasCtx, o.x, floorY, o.h, o.w) : drawPineTree(xmasCtx, o.x, floorY, o.h, o.w));
                     drawReindeer(xmasCtx, reindeer);
 
-                    // Floating "+25" bonus popups
                     for (let pIdx = bonusPopups.length - 1; pIdx >= 0; pIdx--) {
                         const bp = bonusPopups[pIdx];
                         xmasCtx.fillStyle = `rgba(255, 209, 102, ${bp.alpha})`;
                         xmasCtx.font = "bold 12px Fira Code";
                         xmasCtx.fillText("+25 ❄", bp.x, bp.y);
-                        bp.y -= 0.8;
-                        bp.alpha -= 0.025;
+                        bp.y -= 0.8; bp.alpha -= 0.025;
                         if (bp.alpha <= 0) bonusPopups.splice(pIdx, 1);
                     }
 
-                    // Game Over Overlay Banner
                     if (gameOver) {
                         xmasCtx.fillStyle = "rgba(10, 14, 20, 0.88)";
                         xmasCtx.fillRect(205, 72, 370, 82);
-                        xmasCtx.strokeStyle = "#38bdf8";
-                        xmasCtx.lineWidth = 1.5;
+                        xmasCtx.strokeStyle = "#38bdf8"; xmasCtx.lineWidth = 1.5;
                         xmasCtx.strokeRect(205, 72, 370, 82);
-
-                        xmasCtx.fillStyle = "#ff4d4d";
-                        xmasCtx.font = "bold 15px Fira Code";
+                        xmasCtx.fillStyle = "#ff4d4d"; xmasCtx.font = "bold 15px Fira Code";
                         xmasCtx.fillText("SEASON'S GREETINGS // GAME OVER", 232, 104);
-
-                        xmasCtx.fillStyle = "#00ff66";
-                        xmasCtx.font = "12px Fira Code";
+                        xmasCtx.fillStyle = "#00ff66"; xmasCtx.font = "12px Fira Code";
                         xmasCtx.fillText("Press [SPACE] or [ENTER] to restart", 256, 132);
                     }
 
@@ -1273,48 +1184,30 @@ Connection closed. See you on the next stop.</pre>
             // Universal Keyboard Handler
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
-                    closeModal();
-                    closeAlgoModal();
-                    closeXmasModal();
+                    closeModal(); closeAlgoModal(); closeXmasModal();
                     return;
                 }
-
                 if (xmasModal.style.display === "flex") {
                     if (e.code === "Space" || e.key === " " || e.key === "ArrowUp") {
-                        e.preventDefault();
-                        jumpReindeer();
+                        e.preventDefault(); jumpReindeer();
                     } else if (e.key === "Enter" && gameOver) {
-                        e.preventDefault();
-                        resetXmasGame();
+                        e.preventDefault(); resetXmasGame();
                     }
                     return;
                 }
-
                 if (modal.style.display === "flex") {
-                    if (e.key === "ArrowDown") {
-                        e.preventDefault();
-                        articleBody.scrollBy({ top: 70, behavior: "smooth" });
-                    } else if (e.key === "ArrowUp") {
-                        e.preventDefault();
-                        articleBody.scrollBy({ top: -70, behavior: "smooth" });
-                    } else if (e.key === "PageDown") {
-                        e.preventDefault();
-                        articleBody.scrollBy({ top: articleBody.clientHeight * 0.85, behavior: "smooth" });
-                    } else if (e.key === "PageUp") {
-                        e.preventDefault();
-                        articleBody.scrollBy({ top: -articleBody.clientHeight * 0.85, behavior: "smooth" });
-                    }
+                    if (e.key === "ArrowDown") { e.preventDefault(); articleBody.scrollBy({ top: 70, behavior: "smooth" }); }
+                    else if (e.key === "ArrowUp") { e.preventDefault(); articleBody.scrollBy({ top: -70, behavior: "smooth" }); }
+                    else if (e.key === "PageDown") { e.preventDefault(); articleBody.scrollBy({ top: articleBody.clientHeight * 0.85, behavior: "smooth" }); }
+                    else if (e.key === "PageUp") { e.preventDefault(); articleBody.scrollBy({ top: -articleBody.clientHeight * 0.85, behavior: "smooth" }); }
                     return;
                 }
-                
                 if (algoModal.style.display === "flex") {
-                    if (e.key === "1") {
-                        document.getElementById("btn-algo-lb").click();
-                    } else if (e.key === "2") {
-                        document.getElementById("btn-algo-sort").click();
-                    } else if (e.key === "3") {
-                        document.getElementById("btn-algo-mesh").click();
-                    }
+                    if (e.key === "1") document.getElementById("btn-algo-lb").click();
+                    else if (e.key === "2") document.getElementById("btn-algo-sort").click();
+                    else if (e.key === "3") document.getElementById("btn-algo-search").click();
+                    else if (e.key === "4") document.getElementById("btn-algo-mesh").click();
+                    else if (e.key === "5") document.getElementById("btn-algo-syscall").click();
                 }
             });
 
@@ -1322,19 +1215,14 @@ Connection closed. See you on the next stop.</pre>
                 isPlaying = !isPlaying;
                 if (isPlaying) startAlgoAnimation();
             });
-
-            document.getElementById("btn-algo-lb").addEventListener("click", (e) => {
-                setActiveAlgo("lb", e.target, "Round-Robin Load Balancer: Distributing incoming web requests evenly across backend nodes.");
-            });
-            document.getElementById("btn-algo-sort").addEventListener("click", (e) => {
-                setActiveAlgo("sort", e.target, "Array Alignment & QuickSort: Reordering memory blocks by size.");
-            });
-            document.getElementById("btn-algo-mesh").addEventListener("click", (e) => {
-                setActiveAlgo("mesh", e.target, "Service Mesh Shortest Path: Finding optimal mTLS route from Ingress to DB.");
-            });
+            document.getElementById("btn-algo-lb").addEventListener("click", (e) => setActiveAlgo("lb", e.target, "Round-Robin Load Balancer: Distributing incoming web requests evenly across backend pods."));
+            document.getElementById("btn-algo-sort").addEventListener("click", (e) => setActiveAlgo("sort", e.target, "Bubble Sort: Comparing adjacent memory blocks and swapping them into sorted order."));
+            document.getElementById("btn-algo-search").addEventListener("click", (e) => setActiveAlgo("search", e.target, "Binary Search: Halving the sorted search space each step — O(log n) lookup."));
+            document.getElementById("btn-algo-mesh").addEventListener("click", (e) => setActiveAlgo("mesh", e.target, "Service Mesh Pathfinder: Optimal mTLS route selected based on lowest cumulative hop latency (15ms)."));
+            document.getElementById("btn-algo-syscall").addEventListener("click", (e) => setActiveAlgo("syscall", e.target, "System Call (read): Crossing from User Space (Ring 3) into Kernel Space (Ring 0) down to NVMe hardware."));
 
             function setActiveAlgo(type, btn, desc) {
-                document.querySelectorAll(".algo-btn").forEach(b => { if(b.id.startsWith("btn-algo-")) b.classList.remove("active"); });
+                document.querySelectorAll(".algo-btn").forEach(b => { if (b.id.startsWith("btn-algo-")) b.classList.remove("active"); });
                 btn.classList.add("active");
                 currentAlgo = type;
                 algoStatus.textContent = desc;
@@ -1342,7 +1230,6 @@ Connection closed. See you on the next stop.</pre>
                 meshProgress = 0;
             }
 
-            // Animation Variables
             let packets = [];
             let sortArr = [40, 90, 20, 110, 60, 140, 80, 50, 130, 30, 100, 70];
             let meshProgress = 0;
@@ -1354,16 +1241,13 @@ Connection closed. See you on the next stop.</pre>
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     
                     if (currentAlgo === "lb") {
-                        ctx.fillStyle = "#00ff66";
-                        ctx.font = "12px Fira Code";
+                        ctx.fillStyle = "#00ff66"; ctx.font = "12px Fira Code";
                         ctx.fillText("[ Ingress Load Balancer ]", 30, 125);
-                        ctx.strokeStyle = "#00b347";
-                        ctx.strokeRect(20, 105, 180, 35);
+                        ctx.strokeStyle = "#00b347"; ctx.strokeRect(20, 105, 180, 35);
 
                         const nodes = [ {y: 40, label: "Pod-01"}, {y: 95, label: "Pod-02"}, {y: 150, label: "Pod-03"}, {y: 205, label: "Pod-04"} ];
                         nodes.forEach((n) => {
-                            ctx.fillStyle = "#00ff66";
-                            ctx.fillText(`[ ${n.label} ]`, 620, n.y + 15);
+                            ctx.fillStyle = "#00ff66"; ctx.fillText(`[ ${n.label} ]`, 620, n.y + 15);
                             ctx.strokeRect(610, n.y, 110, 25);
                         });
 
@@ -1378,23 +1262,16 @@ Connection closed. See you on the next stop.</pre>
                             let currentX = 200 + p.progress * 410;
                             let currentY = 122 + p.progress * (p.targetY - 122);
                             ctx.fillStyle = "#fff";
-                            ctx.beginPath();
-                            ctx.arc(currentX, currentY, 4, 0, Math.PI * 2);
-                            ctx.fill();
+                            ctx.beginPath(); ctx.arc(currentX, currentY, 4, 0, Math.PI * 2); ctx.fill();
                             if (p.progress >= 1) packets.splice(idx, 1);
                         });
 
                     } else if (currentAlgo === "sort") {
-                        const barWidth = 40;
-                        const gap = 15;
-                        const startX = 60;
-
+                        const barWidth = 40, gap = 15, startX = 60;
                         if (isPlaying && stepCounter % 15 === 0) {
                             let i = Math.floor(Math.random() * (sortArr.length - 1));
                             if (sortArr[i] > sortArr[i+1]) {
-                                let temp = sortArr[i];
-                                sortArr[i] = sortArr[i+1];
-                                sortArr[i+1] = temp;
+                                let temp = sortArr[i]; sortArr[i] = sortArr[i+1]; sortArr[i+1] = temp;
                             }
                         }
                         stepCounter++;
@@ -1402,80 +1279,144 @@ Connection closed. See you on the next stop.</pre>
                         sortArr.forEach((val, idx) => {
                             ctx.fillStyle = (idx % 2 === 0) ? "#00ff66" : "#00b347";
                             ctx.fillRect(startX + idx * (barWidth + gap), 220 - val, barWidth, val);
-                            ctx.fillStyle = "#fff";
-                            ctx.font = "10px Fira Code";
+                            ctx.fillStyle = "#fff"; ctx.font = "10px Fira Code";
                             ctx.fillText(val, startX + idx * (barWidth + gap) + 10, 240);
+                        });
+
+                    } else if (currentAlgo === "search") {
+                        const arr = [12, 23, 34, 41, 55, 62, 74, 81, 90, 98];
+                        const target = 74;
+                        const boxW = 58, gap = 10, startX = 52, y = 110;
+
+                        const states = [
+                            { low: 0, high: 9, mid: 4, msg: "Step 1: Check mid [4] (55 < 74) → search RIGHT half" },
+                            { low: 5, high: 9, mid: 7, msg: "Step 2: Check mid [7] (81 > 74) → search LEFT half" },
+                            { low: 5, high: 6, mid: 5, msg: "Step 3: Check mid [5] (62 < 74) → move LOW right" },
+                            { low: 6, high: 6, mid: 6, msg: "Step 4: Match found at index [6] (74 === 74)!" }
+                        ];
+                        if (isPlaying) stepCounter++;
+                        const st = states[Math.floor(stepCounter / 90) % states.length];
+
+                        ctx.fillStyle = "#fff"; ctx.font = "12px Fira Code";
+                        ctx.fillText(`TARGET: ${target}   |   ${st.msg}`, 52, 52);
+
+                        arr.forEach((val, idx) => {
+                            const x = startX + idx * (boxW + gap);
+                            const inRange = idx >= st.low && idx <= st.high;
+                            const isMid = idx === st.mid;
+
+                            ctx.fillStyle = isMid ? (val === target ? "#00ff66" : "#ffd166") : (inRange ? "rgba(0, 255, 102, 0.14)" : "rgba(255,255,255,0.04)");
+                            ctx.fillRect(x, y, boxW, 46);
+                            ctx.strokeStyle = isMid ? "#fff" : (inRange ? "#00ff66" : "#224433");
+                            ctx.lineWidth = isMid ? 2 : 1;
+                            ctx.strokeRect(x, y, boxW, 46);
+
+                            ctx.fillStyle = isMid ? "#0a0e14" : (inRange ? "#00ff66" : "#557766");
+                            ctx.font = "bold 14px Fira Code"; ctx.fillText(val, x + 20, y + 28);
+
+                            ctx.fillStyle = "#88bbaa"; ctx.font = "10px Fira Code"; ctx.fillText(`[${idx}]`, x + 20, y + 62);
+                            if (idx === st.low) ctx.fillText("LOW", x + 19, y - 10);
+                            if (idx === st.high) ctx.fillText("HIGH", x + 15, y - 24);
+                            if (isMid) { ctx.fillStyle = "#ffd166"; ctx.fillText("MID", x + 19, y + 78); }
                         });
 
                     } else if (currentAlgo === "mesh") {
                         const gridNodes = [
-                            {x: 80,  y: 125, name: "Ingress"},
-                            {x: 240, y: 60,  name: "Auth-v1"},
-                            {x: 240, y: 190, name: "Auth-v2"},
-                            {x: 420, y: 60,  name: "Orders"},
-                            {x: 420, y: 190, name: "Vault"},
-                            {x: 600, y: 125, name: "Database"}
+                            { x: 75,  y: 125, name: "Ingress",  sub: "Envoy GW" },
+                            { x: 245, y: 58,  name: "Auth-v1",  sub: "OAuth2" },
+                            { x: 245, y: 192, name: "Auth-v2",  sub: "Legacy" },
+                            { x: 435, y: 58,  name: "Orders",   sub: "gRPC" },
+                            { x: 435, y: 192, name: "Vault",    sub: "Secrets" },
+                            { x: 615, y: 125, name: "Core-DB",  sub: "TLS 1.3" }
+                        ];
+                        const edges = [
+                            { a: 0, b: 1, ms: "4ms",  active: true },
+                            { a: 0, b: 2, ms: "18ms", active: false },
+                            { a: 1, b: 3, ms: "6ms",  active: true },
+                            { a: 2, b: 4, ms: "14ms", active: false },
+                            { a: 3, b: 5, ms: "5ms",  active: true },
+                            { a: 4, b: 5, ms: "11ms", active: false },
+                            { a: 1, b: 4, ms: "9ms",  active: false },
+                            { a: 2, b: 3, ms: "22ms", active: false }
                         ];
 
-                        const connections = [
-                            [0,1], [0,2], [1,3], [2,4], [3,5], [4,5], [1,4], [2,3]
-                        ];
+                        edges.forEach(e => {
+                            const n1 = gridNodes[e.a], n2 = gridNodes[e.b];
+                            ctx.strokeStyle = e.active ? "#00ff66" : "rgba(0, 179, 71, 0.25)";
+                            ctx.lineWidth = e.active ? 2.5 : 1;
+                            ctx.setLineDash(e.active ? [] : [4, 4]);
+                            ctx.beginPath(); ctx.moveTo(n1.x, n1.y); ctx.lineTo(n2.x, n2.y); ctx.stroke();
+                            ctx.setLineDash([]);
 
-                        ctx.strokeStyle = "rgba(0, 179, 71, 0.3)";
-                        ctx.lineWidth = 1;
-                        connections.forEach(conn => {
-                            ctx.beginPath();
-                            ctx.moveTo(gridNodes[conn[0]].x, gridNodes[conn[0]].y);
-                            ctx.lineTo(gridNodes[conn[1]].x, gridNodes[conn[1]].y);
-                            ctx.stroke();
+                            ctx.fillStyle = e.active ? "#00ff66" : "#447755";
+                            ctx.font = "10px Fira Code";
+                            ctx.fillText(e.ms, (n1.x + n2.x) / 2 - 12, (n1.y + n2.y) / 2 - 6);
                         });
 
                         const activePath = [0, 1, 3, 5];
+                        if (isPlaying) meshProgress = (meshProgress + 0.01) % 1;
+                        const totalSegs = activePath.length - 1;
+                        const segFloat = meshProgress * totalSegs;
+                        const segIdx = Math.min(totalSegs - 1, Math.floor(segFloat));
+                        const segT = segFloat - segIdx;
+                        const p1 = gridNodes[activePath[segIdx]], p2 = gridNodes[activePath[segIdx + 1]];
+                        const px = p1.x + segT * (p2.x - p1.x);
+                        const py = p1.y + segT * (p2.y - p1.y);
 
-                        ctx.strokeStyle = "#00ff66";
-                        ctx.lineWidth = 3;
-                        ctx.beginPath();
-                        ctx.moveTo(gridNodes[activePath[0]].x, gridNodes[activePath[0]].y);
-                        for(let k=1; k<activePath.length; k++) {
-                            ctx.lineTo(gridNodes[activePath[k]].x, gridNodes[activePath[k]].y);
-                        }
-                        ctx.stroke();
-
-                        if (isPlaying) {
-                            meshProgress += 0.012;
-                            if (meshProgress > 1) meshProgress = 0;
-                        }
-
-                        let totalSegments = activePath.length - 1;
-                        let segIndex = Math.floor(meshProgress * totalSegments);
-                        let segProgress = (meshProgress * totalSegments) - segIndex;
-                        if (segIndex >= totalSegments) { segIndex = totalSegments - 1; segProgress = 1; }
-
-                        let n1 = gridNodes[activePath[segIndex]];
-                        let n2 = gridNodes[activePath[segIndex + 1]];
-                        let px = n1.x + segProgress * (n2.x - n1.x);
-                        let py = n1.y + segProgress * (n2.y - n1.y);
-
+                        ctx.shadowColor = "#00ff66"; ctx.shadowBlur = 12;
                         ctx.fillStyle = "#ffffff";
-                        ctx.beginPath();
-                        ctx.arc(px, py, 6, 0, Math.PI * 2);
-                        ctx.fill();
+                        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+                        ctx.shadowBlur = 0;
 
                         gridNodes.forEach((gn, idx) => {
-                            const isPath = activePath.includes(idx);
-                            ctx.fillStyle = isPath ? "#00ff66" : "#002b11";
-                            ctx.beginPath();
-                            ctx.arc(gn.x, gn.y, 12, 0, Math.PI * 2);
-                            ctx.fill();
+                            const onPath = activePath.includes(idx);
+                            ctx.fillStyle = onPath ? "#002b11" : "#0a1016";
+                            ctx.fillRect(gn.x - 42, gn.y - 20, 84, 40);
+                            ctx.strokeStyle = onPath ? "#00ff66" : "#225533";
+                            ctx.lineWidth = onPath ? 2 : 1;
+                            ctx.strokeRect(gn.x - 42, gn.y - 20, 84, 40);
 
-                            ctx.strokeStyle = isPath ? "#00ff66" : "#00b347";
-                            ctx.lineWidth = 1.5;
-                            ctx.stroke();
-
-                            ctx.fillStyle = isPath ? "#0a0e14" : "#00ff66";
-                            ctx.font = "9px Fira Code";
-                            ctx.fillText(gn.name, gn.x - 18, gn.y + 3);
+                            ctx.fillStyle = onPath ? "#00ff66" : "#779988";
+                            ctx.font = "bold 11px Fira Code"; ctx.fillText(gn.name, gn.x - 28, gn.y - 2);
+                            ctx.fillStyle = onPath ? "#a3e6be" : "#446655";
+                            ctx.font = "9px Fira Code"; ctx.fillText(gn.sub, gn.x - 26, gn.y + 12);
                         });
+
+                        ctx.fillStyle = "#38bdf8"; ctx.font = "11px Fira Code";
+                        ctx.fillText("OPTIMAL PATH: Ingress → Auth-v1 → Orders → Core-DB   |   TOTAL: 15ms   |   mTLS: ENFORCED", 70, 236);
+
+                    } else if (currentAlgo === "syscall") {
+                        const steps = [
+                            { x: 115, label: "1. App calls read()",     zone: "USER SPACE (Ring 3)" },
+                            { x: 305, label: "2. Trap / syscall()",     zone: "CPU CONTEXT SWITCH" },
+                            { x: 485, label: "3. VFS & Driver Check",   zone: "KERNEL SPACE (Ring 0)" },
+                            { x: 675, label: "4. NVMe / SSD I/O",       zone: "HARDWARE LAYER" }
+                        ];
+                        if (isPlaying) stepCounter++;
+                        const activeIdx = Math.floor(stepCounter / 75) % steps.length;
+
+                        ctx.strokeStyle = "rgba(255, 77, 77, 0.5)";
+                        ctx.setLineDash([6, 4]);
+                        ctx.beginPath(); ctx.moveTo(20, 128); ctx.lineTo(760, 128); ctx.stroke();
+                        ctx.setLineDash([]);
+                        ctx.fillStyle = "#ff4d4d"; ctx.font = "10px Fira Code";
+                        ctx.fillText("── USER SPACE (RING 3) ▲  |  ▼ KERNEL SPACE (RING 0) ──", 230, 122);
+
+                        steps.forEach((s, idx) => {
+                            const y = idx < 2 ? 70 : 175;
+                            const isAct = idx === activeIdx;
+                            ctx.fillStyle = isAct ? "#00ff66" : "#0a1612";
+                            ctx.fillRect(s.x - 75, y - 22, 150, 44);
+                            ctx.strokeStyle = isAct ? "#fff" : "#00b347";
+                            ctx.lineWidth = isAct ? 2 : 1;
+                            ctx.strokeRect(s.x - 75, y - 22, 150, 44);
+
+                            ctx.fillStyle = isAct ? "#0a0e14" : "#00ff66";
+                            ctx.font = "bold 10px Fira Code"; ctx.fillText(s.label, s.x - 66, y + 4);
+                        });
+
+                        ctx.fillStyle = "#ffd166"; ctx.font = "11px Fira Code";
+                        ctx.fillText(`ACTIVE PHASE: ${steps[activeIdx].zone} — ${steps[activeIdx].label}`, 180, 236);
                     }
 
                     if (isPlaying) animId = requestAnimationFrame(loop);
@@ -1494,8 +1435,8 @@ Connection closed. See you on the next stop.</pre>
             let isBusy = false;
 
             const commands = {
-                help: "Available commands:<br>- <span class='highlight'>cat 0</span>: New Chapter at Microsoft &amp; 2,500 Followers Milestone<br>- <span class='highlight'>cat 1</span> .. <span class='highlight'>cat 5</span>: Read technical &amp; career articles<br>- <span class='highlight'>christmas</span> (or <span class='highlight'>xmas</span> / <span class='highlight'>cloud</span>): Play Rudolph Runner v2.0 (Winter Cloud Edition) ❄<br>- <span class='highlight'>install Gemini</span>: Install Gemini CLI<br>- <span class='highlight'>gemini</span> (or <span class='highlight'>npx @google/gemini-cli</span>): Launch Gemini CLI agent<br>- <span class='highlight'>algo</span>: Open Algorithm Visualizer (Hotkeys: 1, 2, 3)<br>- <span class='highlight'>terraform plan</span> (or <span class='highlight'>tf</span>): Run IaC check<br>- <span class='highlight'>istio</span>: Run Istio mTLS demo<br>- <span class='highlight'>kubectl get pods</span>: Show running Pods<br>- <span class='highlight'>ls</span>: List all posts<br>- <span class='highlight'>snow</span>: Toggle snowfall effect<br>- <span class='highlight'>linkedin</span>: Open LinkedIn<br>- <span class='highlight'>impressum</span>: Show legal notice (§ 5 DDG)<br>- <span class='highlight'>clear</span>: Clear terminal",
-                ls: "0x00: New Chapter at Microsoft &amp; 2.5K Milestone (cat 0)<br>0x01: Goodbye DZ BANK Retrospective (cat 1)<br>0x02: Sovereign Cloud (cat 2)<br>0x03: Key Vault Power Platform (cat 3)<br>0x04: Landing Zones (cat 4)<br>0x05: Confidential Computing (cat 5)",
+                help: "Available commands:<br>- <span class='highlight'>cat 0</span>: Copilot, Microsoft Graph &amp; Connected Services (AB-900)<br>- <span class='highlight'>cat 1</span> .. <span class='highlight'>cat 6</span>: Read technical &amp; career articles<br>- <span class='highlight'>algo</span>: Open Algorithm &amp; Systems Visualizer (Keys: 1–5)<br>- <span class='highlight'>syscall</span>: Jump directly to System Call simulator<br>- <span class='highlight'>mesh</span>: Jump directly to Service Mesh Pathfinder<br>- <span class='highlight'>christmas</span> (or <span class='highlight'>xmas</span>): Play Rudolph Runner v2.0 ❄<br>- <span class='highlight'>install Gemini</span>: Install Gemini CLI<br>- <span class='highlight'>gemini</span>: Launch Gemini CLI agent<br>- <span class='highlight'>terraform plan</span> (or <span class='highlight'>tf</span>): Run IaC check<br>- <span class='highlight'>istio</span>: Run Istio mTLS demo<br>- <span class='highlight'>kubectl get pods</span>: Show running Pods<br>- <span class='highlight'>ls</span>: List all posts<br>- <span class='highlight'>snow</span>: Toggle snowfall effect<br>- <span class='highlight'>linkedin</span>: Open LinkedIn<br>- <span class='highlight'>impressum</span>: Show legal notice (§ 5 DDG)<br>- <span class='highlight'>clear</span>: Clear terminal",
+                ls: "0x00: Copilot, Microsoft Graph &amp; Connected Services (cat 0)<br>0x01: New Chapter at Microsoft &amp; 2.5K Milestone (cat 1)<br>0x02: Goodbye DZ BANK Retrospective (cat 2)<br>0x03: Sovereign Cloud (cat 3)<br>0x04: Key Vault Power Platform (cat 4)<br>0x05: Landing Zones (cat 5)<br>0x06: Confidential Computing (cat 6)",
                 linkedin: "Redirecting to https://www.linkedin.com/in/gregor-otto-huber ..."
             };
 
@@ -1520,14 +1461,12 @@ Connection closed. See you on the next stop.</pre>
                     "<span style='color:#00ff66;'>added 142 packages in 2.4s</span>",
                     "Installation complete. Type <span class='highlight'>gemini</span> to launch interactive session."
                 ];
-
                 let delay = 250;
                 steps.forEach((step, idx) => {
                     setTimeout(() => {
                         appendOutput(step);
                         if (idx === steps.length - 1) {
-                            geminiInstalled = true;
-                            isBusy = false;
+                            geminiInstalled = true; isBusy = false;
                             if (autoLaunch) startGeminiSession();
                         }
                     }, delay);
@@ -1538,88 +1477,50 @@ Connection closed. See you on the next stop.</pre>
             function startGeminiSession() {
                 isBusy = true;
                 appendOutput("<span class='gemini-accent'>[GEMINI-CLI]</span> Checking credentials (~/.gemini/oauth_creds.json)...");
+                setTimeout(() => appendOutput("<span class='gemini-accent'>[AUTH]</span> Authenticated via Google Cloud ADC (Project: <span class='highlight'>nextstopcloud-prod</span>)"), 400);
                 setTimeout(() => {
-                    appendOutput("<span class='gemini-accent'>[AUTH]</span> Authenticated via Google Cloud ADC (Project: <span class='highlight'>nextstopcloud-prod</span>)");
-                }, 400);
-
-                setTimeout(() => {
-                    const banner = `<pre style="color:#4da6ff; margin:8px 0; font-family:var(--font-stack); line-height:1.2;">
+                    appendOutput(`<pre style="color:#4da6ff; margin:8px 0; font-family:var(--font-stack); line-height:1.2;">
  ✦ GEMINI CLI v0.4.2 (Model: gemini-2.5-pro)
    Workspace: ~/nextstopcloud.com | Context: GEMINI.md loaded
-   Type your prompt below, <span style="color:#fff;">/help</span> for slash commands, or <span style="color:#fff;">/quit</span> to exit.</pre>`;
-                    appendOutput(banner);
-                    
-                    geminiMode = true;
-                    cliPrompt.textContent = "gemini >";
-                    cliPrompt.className = "gemini-prompt";
-                    shellTitle.textContent = "gemini-cli // interactive-agent";
-                    shellStatus.textContent = "MODEL: GEMINI-2.5-PRO";
-                    shellStatus.style.color = "#4da6ff";
+   Type your prompt below, <span style="color:#fff;">/help</span> for slash commands, or <span style="color:#fff;">/quit</span> to exit.</pre>`);
+                    geminiMode = true; cliPrompt.textContent = "gemini >"; cliPrompt.className = "gemini-prompt";
+                    shellTitle.textContent = "gemini-cli // interactive-agent"; shellStatus.textContent = "MODEL: GEMINI-2.5-PRO"; shellStatus.style.color = "#4da6ff";
                     isBusy = false;
                 }, 850);
             }
 
             function exitGeminiSession() {
-                geminiMode = false;
-                cliPrompt.textContent = "root@nextstopcloud:~#";
-                cliPrompt.className = "prompt";
-                shellTitle.textContent = "cli_shell_v2.8.0";
-                shellStatus.textContent = "STATUS: ONLINE";
-                shellStatus.style.color = "";
+                geminiMode = false; cliPrompt.textContent = "root@nextstopcloud:~#"; cliPrompt.className = "prompt";
+                shellTitle.textContent = "cli_shell_v2.9.0"; shellStatus.textContent = "STATUS: ONLINE"; shellStatus.style.color = "";
                 appendOutput("Session closed. Returned to standard bash shell.");
             }
 
             function handleGeminiPrompt(input) {
                 const lower = input.toLowerCase();
-
-                if (lower === "/quit" || lower === "/exit" || lower === "exit" || lower === "quit") {
-                    exitGeminiSession();
-                    return;
-                }
+                if (lower === "/quit" || lower === "/exit" || lower === "exit" || lower === "quit") { exitGeminiSession(); return; }
                 if (lower === "/help") {
-                    appendOutput("<span class='gemini-accent'>Gemini CLI Slash Commands:</span><br>- <span class='highlight'>/auth</span>: Show active authentication & GCP project<br>- <span class='highlight'>/status</span>: Show context window & token cache<br>- <span class='highlight'>/clear</span>: Clear terminal screen<br>- <span class='highlight'>/quit</span>: Exit Gemini CLI and return to shell<br>Or just type any question about cloud architecture, Azure, or this site!");
+                    appendOutput("<span class='gemini-accent'>Gemini CLI Slash Commands:</span><br>- <span class='highlight'>/auth</span>: Show active auth<br>- <span class='highlight'>/status</span>: Show context cache<br>- <span class='highlight'>/clear</span>: Clear screen<br>- <span class='highlight'>/quit</span>: Return to shell");
                     return;
                 }
-                if (lower === "/auth") {
-                    appendOutput("<span class='gemini-accent'>[AUTH STATUS]</span> Method: OAuth 2.0 (Google Workspace) | Active Project: <span class='highlight'>nextstopcloud-prod</span> | Region: <span class='highlight'>europe-west3 (Frankfurt)</span>");
-                    return;
-                }
-                if (lower === "/status") {
-                    appendOutput("<span class='gemini-accent'>[CONTEXT]</span> Loaded: <code>index.html</code>, <code>GEMINI.md</code> | Tokens cached: 4,120 / 1,000,000 | Sandbox: Active");
-                    return;
-                }
-                if (lower === "/clear") {
-                    cliOutput.innerHTML = "";
-                    return;
-                }
+                if (lower === "/auth") { appendOutput("<span class='gemini-accent'>[AUTH STATUS]</span> Active Project: <span class='highlight'>nextstopcloud-prod</span> | Region: <span class='highlight'>europe-west3</span>"); return; }
+                if (lower === "/status") { appendOutput("<span class='gemini-accent'>[CONTEXT]</span> Loaded: <code>index.html</code>, <code>GEMINI.md</code> | Sandbox: Active"); return; }
+                if (lower === "/clear") { cliOutput.innerHTML = ""; return; }
 
                 isBusy = true;
                 const thinkingId = "think-" + Date.now();
                 appendOutput(`<span id="${thinkingId}" class="gemini-accent">✦ Thinking...</span>`);
-
                 setTimeout(() => {
-                    const el = document.getElementById(thinkingId);
-                    if (el) el.remove();
-
+                    const el = document.getElementById(thinkingId); if (el) el.remove();
                     let reply = "";
-                    if (lower.includes("microsoft") || lower.includes("2500") || lower.includes("follower") || lower.includes("milestone")) {
-                        reply = "Gregor started his new chapter as a Cloud Solution Architect at Microsoft in December 2026 (focusing on Sovereign Cloud, Cloud AI & Security) and celebrated reaching 2,500 LinkedIn followers! Read more via <span class='highlight'>cat 0</span>.";
-                    } else if (lower.includes("dz") || lower.includes("bank") || lower.includes("goodbye")) {
-                        reply = "Gregor closed his chapter at DZ BANK in November 2026 after years of joint cloud modernization. Read the full retrospective via <span class='highlight'>cat 1</span>!";
+                    if (lower.includes("copilot") || lower.includes("graph") || lower.includes("ab-900") || lower.includes("ab900")) {
+                        reply = "Microsoft Copilot uses Microsoft Graph as its grounding layer, pulling permission-trimmed context across Teams, Outlook, SharePoint, and OneDrive while honoring Entra ID & Purview. Read more via <span class='highlight'>cat 0</span>.";
                     } else if (lower.includes("sovereign") || lower.includes("delos") || lower.includes("bsi")) {
-                        reply = "Sovereign Cloud architectures in Germany combine regional data residency (e.g., Germany West Central), Customer-Managed Keys (CMK/DKE), and hardware-level Confidential Computing (AMD SEV-SNP) to meet strict BSI IT-Grundschutz standards. Check <span class='highlight'>cat 2</span> for the full deep-dive.";
-                    } else if (lower.includes("azure") || lower.includes("landing zone") || lower.includes("terraform")) {
-                        reply = "Automated Azure Landing Zones enforce governance at scale using Management Group hierarchies and Policy-as-Code via Terraform—preventing non-compliant deployments before they happen. Check <span class='highlight'>cat 4</span> for the Terraform blueprint.";
-                    } else if (lower.includes("istio") || lower.includes("mesh") || lower.includes("mtls")) {
-                        reply = "Istio enforces Zero Trust inside Kubernetes clusters by injecting Envoy sidecars that handle automatic mTLS encryption and SPIFFE identity verification between microservices.";
-                    } else if (lower.includes("who") || lower.includes("gregor") || lower.includes("author")) {
-                        reply = "This terminal portfolio is built and maintained by <span class='highlight'>Gregor Otto Huber</span>, Cloud Solution Architect focusing on Sovereign Cloud, Enterprise Cloud Architecture, Security, and AI.";
-                    } else if (lower.includes("hello") || lower.includes("hi") || lower.includes("hallo")) {
-                        reply = "Hello! I'm your simulated Gemini CLI agent inside nextstopcloud.com. Ask me about <span class='highlight'>Sovereign Cloud</span>, <span class='highlight'>Azure Landing Zones</span>, or <span class='highlight'>Istio</span>—or type <span class='highlight'>/quit</span> to go back.";
+                        reply = "Sovereign Cloud architectures in Germany combine regional data residency, CMK/DKE, and Confidential Computing. Check <span class='highlight'>cat 3</span>.";
+                    } else if (lower.includes("syscall") || lower.includes("kernel") || lower.includes("ring")) {
+                        reply = "Run <span class='highlight'>syscall</span> to see the interactive User Space (Ring 3) → Kernel Space (Ring 0) → Hardware visualization!";
                     } else {
-                        reply = `Analyzed query: <em>"${input}"</em>.<br>In a live workspace, Gemini CLI inspects local files, executes shell tools in a sandbox, and correlates context via <code>GEMINI.md</code>. Try asking about <span class='highlight'>sovereign cloud</span>, <span class='highlight'>terraform</span>, or <span class='highlight'>istio</span>, or type <span class='highlight'>/quit</span> to return.`;
+                        reply = `Analyzed query: <em>"${input}"</em>. Try asking about <span class='highlight'>copilot</span>, <span class='highlight'>syscall</span>, or <span class='highlight'>sovereign cloud</span>, or type <span class='highlight'>/quit</span>.`;
                     }
-
                     appendOutput(`<span class="gemini-accent">✦ Gemini:</span> ${reply}`);
                     isBusy = false;
                 }, 650);
@@ -1630,81 +1531,33 @@ Connection closed. See you on the next stop.</pre>
                     "[ISTIO DEMO] Initializing Service Mesh control plane (istiod)...",
                     "[POD A] Injecting istio-proxy sidecar (Envoy v1.31)... OK",
                     "[POD B] Injecting istio-proxy sidecar (Envoy v1.31)... OK",
-                    "[SECURITY] Issuing SPIFFE SVID certificates (spiffe://cluster.local/ns/default/sa/pod-a)...",
+                    "[SECURITY] Issuing SPIFFE SVID certificates...",
                     "[mTLS HANDSHAKE] Pod-A -> Pod-B: Exchanging TLS 1.3 mutual certificates...",
                     "[ENCRYPTION] East-West Traffic encrypted via TLS_AES_256_GCM_SHA384",
                     "<pre style='color:#00ff66; margin:8px 0; font-family:var(--font-stack);'>[Pod-A: Envoy Proxy] ====( Strict mTLS / Encrypted Tunnel )====> [Pod-B: Envoy Proxy]</pre>",
                     "[SUCCESS] Zero Trust Policy enforced: 100% traffic encrypted & authorized."
                 ];
-
                 let delay = 300;
-                steps.forEach((stepText, idx) => {
-                    setTimeout(() => {
-                        appendOutput(stepText);
-                    }, delay);
-                    delay += (idx === 6 ? 600 : 400);
-                });
+                steps.forEach((stepText, idx) => { setTimeout(() => appendOutput(stepText), delay); delay += (idx === 6 ? 600 : 400); });
             }
 
             function runTerraformDemo() {
                 const steps = [
                     "[TERRAFORM] Initializing AzureRM Provider v3.110.0 (germanywestcentral)...",
-                    "[TERRAFORM] Reading Landing Zone configuration state...",
                     "[IAC PLAN] 3 resources to add, 0 to change, 0 to destroy.",
                     "  + azurerm_management_group.sovereign_core",
                     "  + azurerm_policy_assignment.deny_non_eu_regions",
                     "  + azurerm_key_vault.kv_enterprise_secrets",
-                    "[POLICY-AS-CODE] Evaluating Azure Policy Guardrails:",
-                    "  ✓ [RULE 01] Allowed Locations: Enforced [germanywestcentral, westeurope]",
-                    "  ✓ [RULE 02] Require Tags: Mandatory [Environment, Owner, CostCenter]",
-                    "  ✓ [RULE 03] Network Isolation: Deny Public IP on Database Services",
-                    "  ✓ [RULE 04] Sovereign Compliance: BSI IT-Grundschutz High Guardrails ACTIVE",
                     "<span style='color:#00ff66;'>[STATUS] Plan: 3 to add. Governance Policies: 100% COMPLIANT.</span>"
                 ];
-
                 let delay = 250;
-                steps.forEach((stepText) => {
-                    setTimeout(() => {
-                        appendOutput(stepText);
-                    }, delay);
-                    delay += 350;
-                });
+                steps.forEach((stepText) => { setTimeout(() => appendOutput(stepText), delay); delay += 350; });
             }
 
             function renderKubectl(args) {
-                const isWide = args.includes("-o wide") || args.includes("--output wide") || args.includes("-owide");
-                const isAllNs = args.includes("--all-namespaces") || args.includes("-A");
-
-                let output = "";
-                
-                if (isAllNs) {
-                    if (isWide) {
-                        output = "NAMESPACE      NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE          NOMINATED NODE   READINESS GATES<br>" +
-                                 "istio-system   istiod-6c84f8db-pxv52                    1/1     Running   0          18h   10.244.0.5    node-1-aks    &lt;none&gt;           &lt;none&gt;<br>" +
-                                 "kube-system    coredns-5c6b6c8c47-k2zpx                 1/1     Running   0          24h   10.244.0.2    node-1-aks    &lt;none&gt;           &lt;none&gt;<br>" +
-                                 "kube-system    kube-proxy-8x92l                         1/1     Running   0          24h   10.244.0.1    node-1-aks    &lt;none&gt;           &lt;none&gt;<br>" +
-                                 "default        frontend-7798b64b9d-jcgph                2/2     Running   0          2h    10.244.1.12   node-2-aks    &lt;none&gt;           &lt;none&gt;<br>" +
-                                 "default        backend-5999b86b8d-lcgph                 2/2     Running   0          2h    10.244.1.13   node-2-aks    &lt;none&gt;           &lt;none&gt;";
-                    } else {
-                        output = "NAMESPACE      NAME                                     READY   STATUS    RESTARTS   AGE<br>" +
-                                 "istio-system   istiod-6c84f8db-pxv52                    1/1     Running   0          18h<br>" +
-                                 "kube-system    coredns-5c6b6c8c47-k2zpx                 1/1     Running   0          24h<br>" +
-                                 "kube-system    kube-proxy-8x92l                         1/1     Running   0          24h<br>" +
-                                 "default        frontend-7798b64b9d-jcgph                2/2     Running   0          2h<br>" +
-                                 "default        backend-5999b86b8d-lcgph                 2/2     Running   0          2h";
-                    }
-                } else {
-                    if (isWide) {
-                        output = "NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE          NOMINATED NODE   READINESS GATES<br>" +
-                                 "frontend-7798b64b9d-jcgph                2/2     Running   0          2h    10.244.1.12   node-2-aks    &lt;none&gt;           &lt;none&gt;<br>" +
-                                 "backend-5999b86b8d-lcgph                 2/2     Running   0          2h    10.244.1.13   node-2-aks    &lt;none&gt;           &lt;none&gt;";
-                    } else {
-                        output = "NAME                                     READY   STATUS    RESTARTS   AGE<br>" +
-                                 "frontend-7798b64b9d-jcgph                2/2     Running   0          2h<br>" +
-                                 "backend-5999b86b8d-lcgph                 2/2     Running   0          2h";
-                    }
-                }
-
+                const output = "NAME                                     READY   STATUS    RESTARTS   AGE<br>" +
+                               "frontend-7798b64b9d-jcgph                2/2     Running   0          2h<br>" +
+                               "backend-5999b86b8d-lcgph                 2/2     Running   0          2h";
                 appendOutput(`<pre style="color:#00ff66; line-height: 1.4; font-family:var(--font-stack); font-size:0.75rem; margin:8px 0; overflow-x:auto;">${output}</pre>`);
             }
 
@@ -1714,7 +1567,6 @@ Connection closed. See you on the next stop.</pre>
                     const input = cliInput.value.trim();
                     cliInput.value = "";
                     if (!input) return;
-
                     const lowerInput = input.toLowerCase();
 
                     if (geminiMode) {
@@ -1725,9 +1577,8 @@ Connection closed. See you on the next stop.</pre>
                     
                     appendOutput(`<span class="prompt">root@nextstopcloud:~#</span> ${input}`);
 
-                    if (lowerInput === "clear") {
-                        cliOutput.innerHTML = "";
-                    } else if (lowerInput === "christmas" || lowerInput === "xmas" || lowerInput === "reindeer" || lowerInput === "cloud" || lowerInput === "2500") {
+                    if (lowerInput === "clear") cliOutput.innerHTML = "";
+                    else if (lowerInput === "christmas" || lowerInput === "xmas" || lowerInput === "reindeer" || lowerInput === "cloud" || lowerInput === "2500") {
                         openXmasModal();
                         appendOutput("Launching Rudolph Runner v2.0 (Winter Cloud Edition)... Use [SPACE] or [↑] to jump!");
                     } else if (lowerInput === "impressum" || lowerInput === "legal") {
@@ -1736,57 +1587,51 @@ Connection closed. See you on the next stop.</pre>
                     } else if (lowerInput === "snow") {
                         snowEnabled = !snowEnabled;
                         appendOutput(`Winter snowfall effect: <span class="highlight">${snowEnabled ? "ENABLED ❄" : "DISABLED"}</span>`);
-                    } else if (
-                        lowerInput === "install gemini" ||
-                        lowerInput === "npm install -g @google/gemini-cli" ||
-                        lowerInput === "npm i -g @google/gemini-cli" ||
-                        lowerInput === "brew install gemini-cli"
-                    ) {
+                    } else if (lowerInput === "install gemini" || lowerInput === "npm install -g @google/gemini-cli") {
                         installGeminiCLI(false);
                     } else if (lowerInput === "npx @google/gemini-cli") {
-                        if (!geminiInstalled) {
-                            installGeminiCLI(true);
-                        } else {
-                            startGeminiSession();
-                        }
+                        if (!geminiInstalled) installGeminiCLI(true); else startGeminiSession();
                     } else if (lowerInput === "gemini") {
-                        if (!geminiInstalled) {
-                            appendOutput(`bash: gemini: command not found.<br>Install it first via: <span class="highlight">install Gemini</span>`);
-                        } else {
-                            startGeminiSession();
-                        }
+                        if (!geminiInstalled) appendOutput(`bash: gemini: command not found. Install via: <span class="highlight">install Gemini</span>`);
+                        else startGeminiSession();
                     } else if (lowerInput === "algo" || lowerInput === "visualize" || lowerInput === "algorithms") {
                         openAlgoModal();
-                        appendOutput("Launching Algorithm Visualizer GUI shell... (Use keys 1, 2, 3 to switch)");
+                        appendOutput("Launching Algorithm & Systems Visualizer v2.0... (Keys: 1–5)");
+                    } else if (lowerInput === "syscall" || lowerInput === "syscalls") {
+                        openAlgoModal("syscall");
+                        appendOutput("Launching System Call simulator (Ring 3 → Ring 0)...");
+                    } else if (lowerInput === "mesh") {
+                        openAlgoModal("mesh");
+                        appendOutput("Launching Service Mesh Pathfinder...");
+                    } else if (lowerInput === "search" || lowerInput === "binsearch") {
+                        openAlgoModal("search");
+                        appendOutput("Launching Binary Search visualizer...");
                     } else if (lowerInput === "istio") {
                         runIstioDemo();
                     } else if (lowerInput.startsWith("terraform") || lowerInput === "tf") {
                         runTerraformDemo();
-                    } else if (lowerInput.startsWith("kubectl get pods") || lowerInput.startsWith("kubectl get pod")) {
+                    } else if (lowerInput.startsWith("kubectl get pod")) {
                         renderKubectl(lowerInput);
-                    } else if (lowerInput.startsWith("kubectl") && !lowerInput.startsWith("kubectl get pod")) {
-                        appendOutput("Mock Terminal supports: <span class='highlight'>kubectl get pods</span> (flags: <span class='highlight'>-A</span>, <span class='highlight'>--all-namespaces</span>, <span class='highlight'>-o wide</span>).");
                     } else if (lowerInput.startsWith("cat ")) {
                         const num = lowerInput.split(" ")[1];
                         const map = {
-                            "0": "new-chapter-milestone",
-                            "1": "goodbye-dzbank",
-                            "2": "sovereign-cloud",
-                            "3": "keyvault-powerplatform",
-                            "4": "landing-zones",
-                            "5": "confidential-computing"
+                            "0": "copilot-graph-ecosystem",
+                            "1": "new-chapter-milestone",
+                            "2": "goodbye-dzbank",
+                            "3": "sovereign-cloud",
+                            "4": "keyvault-powerplatform",
+                            "5": "landing-zones",
+                            "6": "confidential-computing"
                         };
-                        if(map[num]) { openArticle(map[num]); appendOutput(`Opening article 0x0${num} ...`); }
+                        if (map[num]) { openArticle(map[num]); appendOutput(`Opening article 0x0${num} ...`); }
                         else { appendOutput("Article not found."); }
                     } else if (lowerInput === "linkedin") {
                         appendOutput(commands.linkedin);
-                        setTimeout(() => {
-                            window.open("https://www.linkedin.com/in/gregor-otto-huber", "_blank");
-                        }, 800);
+                        setTimeout(() => window.open("https://www.linkedin.com/in/gregor-otto-huber", "_blank"), 800);
                     } else if (commands[lowerInput]) {
                         appendOutput(commands[lowerInput]);
                     } else {
-                        appendOutput(`Command not found: <span class="highlight">${input}</span>. Type 'help', 'cat 0', 'christmas', 'install Gemini', or 'algo'.`);
+                        appendOutput(`Command not found: <span class="highlight">${input}</span>. Type 'help', 'cat 0', 'algo', 'syscall', or 'christmas'.`);
                     }
                 }
             });
