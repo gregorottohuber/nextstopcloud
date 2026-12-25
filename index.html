@@ -689,7 +689,8 @@ Connection closed. See you on the next stop.</pre>
             // Subtle Winter Snowfall Animation
             const snowCanvas = document.getElementById("snow-canvas");
             const snowCtx = snowCanvas.getContext("2d");
-            let snowEnabled = true;
+            let snowEnabled = false;
+            let fireworksEnabled = true;
             let flakes = [];
 
             function resizeSnow() {
@@ -860,8 +861,71 @@ Connection closed. See you on the next stop.</pre>
                 }
             }
 
+            // Fireworks background (default ON for NYE/2026)
+            let fwRockets = [];
+            let fwParticles = [];
+            const fwColors = ["#00ff66", "#38bdf8", "#ffd166", "#ff4d4d", "#a855f7", "#ffffff"];
+
+            function spawnRocket() {
+                fwRockets.push({
+                    x: 60 + Math.random() * (snowCanvas.width - 120),
+                    y: snowCanvas.height + 10,
+                    vy: -(6.5 + Math.random() * 3.5),
+                    targetY: 50 + Math.random() * (snowCanvas.height * 0.45),
+                    color: fwColors[Math.floor(Math.random() * fwColors.length)]
+                });
+            }
+
+            function explodeRocket(x, y, color) {
+                const count = 26 + Math.floor(Math.random() * 14);
+                for (let i = 0; i < count; i++) {
+                    const ang = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.2;
+                    const spd = 1.2 + Math.random() * 3.2;
+                    fwParticles.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        life: 45 + Math.floor(Math.random() * 25),
+                        maxLife: 70,
+                        color: Math.random() < 0.25 ? "#ffffff" : color
+                    });
+                }
+            }
+
             function renderSnow() {
                 snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+                if (fireworksEnabled) {
+                    if (Math.random() < 0.035 && fwRockets.length < 4) spawnRocket();
+
+                    for (let r = fwRockets.length - 1; r >= 0; r--) {
+                        const rk = fwRockets[r];
+                        rk.y += rk.vy;
+                        rk.vy += 0.04;
+                        snowCtx.fillStyle = rk.color;
+                        snowCtx.fillRect(rk.x - 1.5, rk.y - 3, 3, 6);
+                        snowCtx.fillStyle = "rgba(255, 209, 102, 0.5)";
+                        snowCtx.fillRect(rk.x - 1, rk.y + 4, 2, 5);
+                        if (rk.y <= rk.targetY || rk.vy >= 0) {
+                            explodeRocket(rk.x, rk.y, rk.color);
+                            fwRockets.splice(r, 1);
+                        }
+                    }
+
+                    for (let p = fwParticles.length - 1; p >= 0; p--) {
+                        const pt = fwParticles[p];
+                        pt.x += pt.vx;
+                        pt.y += pt.vy;
+                        pt.vy += 0.045;
+                        pt.vx *= 0.985;
+                        pt.life--;
+                        snowCtx.globalAlpha = Math.max(0, pt.life / pt.maxLife) * 0.78;
+                        snowCtx.fillStyle = pt.color;
+                        snowCtx.fillRect(pt.x, pt.y, 2.5, 2.5);
+                        snowCtx.globalAlpha = 1;
+                        if (pt.life <= 0) fwParticles.splice(p, 1);
+                    }
+                }
 
                 if (snowEnabled) {
                     flakes.forEach(f => {
@@ -1693,6 +1757,7 @@ Connection closed. See you on the next stop.</pre>
                         });
 
                     } else if (currentAlgo === "mesh") {
+                        // Upgraded Service Mesh Pathfinder with live comparison & glowing trail
                         const gridNodes = [
                             { x: 75,  y: 125, name: "Ingress",  sub: "Envoy GW" },
                             { x: 245, y: 58,  name: "Auth-v1",  sub: "OAuth2" },
@@ -1714,39 +1779,45 @@ Connection closed. See you on the next stop.</pre>
 
                         edges.forEach(e => {
                             const n1 = gridNodes[e.a], n2 = gridNodes[e.b];
-                            ctx.strokeStyle = e.active ? "#00ff66" : "rgba(0, 179, 71, 0.25)";
-                            ctx.lineWidth = e.active ? 2.5 : 1;
-                            ctx.setLineDash(e.active ? [] : [4, 4]);
+                            ctx.strokeStyle = e.active ? "#00ff66" : "rgba(120, 140, 130, 0.35)";
+                            ctx.lineWidth = e.active ? 2.8 : 1.2;
+                            ctx.setLineDash(e.active ? [] : [5, 5]);
                             ctx.beginPath(); ctx.moveTo(n1.x, n1.y); ctx.lineTo(n2.x, n2.y); ctx.stroke();
                             ctx.setLineDash([]);
 
-                            ctx.fillStyle = e.active ? "#00ff66" : "#447755";
-                            ctx.font = "10px Fira Code";
-                            ctx.fillText(e.ms, (n1.x + n2.x) / 2 - 12, (n1.y + n2.y) / 2 - 6);
+                            const mx = (n1.x + n2.x) / 2, my = (n1.y + n2.y) / 2 - 7;
+                            ctx.fillStyle = "#05080c";
+                            ctx.fillRect(mx - 15, my - 9, 30, 13);
+                            ctx.fillStyle = e.active ? "#00ff66" : "#668877";
+                            ctx.font = e.active ? "bold 10px Fira Code" : "10px Fira Code";
+                            ctx.fillText(e.ms, mx - 12, my + 1);
                         });
 
                         const activePath = [0, 1, 3, 5];
-                        if (isPlaying) meshProgress = (meshProgress + 0.01) % 1;
+                        if (isPlaying) meshProgress = (meshProgress + 0.009) % 1;
                         const totalSegs = activePath.length - 1;
-                        const segFloat = meshProgress * totalSegs;
-                        const segIdx = Math.min(totalSegs - 1, Math.floor(segFloat));
-                        const segT = segFloat - segIdx;
-                        const p1 = gridNodes[activePath[segIdx]], p2 = gridNodes[activePath[segIdx + 1]];
-                        const px = p1.x + segT * (p2.x - p1.x);
-                        const py = p1.y + segT * (p2.y - p1.y);
-
-                        ctx.shadowColor = "#00ff66"; ctx.shadowBlur = 12;
-                        ctx.fillStyle = "#ffffff";
-                        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
-                        ctx.shadowBlur = 0;
+                        for (let tr = 0; tr < 4; tr++) {
+                            const pProg = Math.max(0, meshProgress - tr * 0.025);
+                            const segFloat = pProg * totalSegs;
+                            const segIdx = Math.min(totalSegs - 1, Math.floor(segFloat));
+                            const segT = segFloat - segIdx;
+                            const p1 = gridNodes[activePath[segIdx]], p2 = gridNodes[activePath[segIdx + 1]];
+                            const px = p1.x + segT * (p2.x - p1.x);
+                            const py = p1.y + segT * (p2.y - p1.y);
+                            ctx.globalAlpha = 1 - tr * 0.25;
+                            ctx.shadowColor = "#00ff66"; ctx.shadowBlur = tr === 0 ? 14 : 6;
+                            ctx.fillStyle = tr === 0 ? "#ffffff" : "#00ff66";
+                            ctx.beginPath(); ctx.arc(px, py, tr === 0 ? 5.5 : 3.5, 0, Math.PI * 2); ctx.fill();
+                        }
+                        ctx.globalAlpha = 1; ctx.shadowBlur = 0;
 
                         gridNodes.forEach((gn, idx) => {
                             const onPath = activePath.includes(idx);
                             ctx.fillStyle = onPath ? "#002b11" : "#0a1016";
-                            ctx.fillRect(gn.x - 42, gn.y - 20, 84, 40);
-                            ctx.strokeStyle = onPath ? "#00ff66" : "#225533";
+                            ctx.fillRect(gn.x - 44, gn.y - 21, 88, 42);
+                            ctx.strokeStyle = onPath ? "#00ff66" : "#2d4438";
                             ctx.lineWidth = onPath ? 2 : 1;
-                            ctx.strokeRect(gn.x - 42, gn.y - 20, 84, 40);
+                            ctx.strokeRect(gn.x - 44, gn.y - 21, 88, 42);
 
                             ctx.fillStyle = onPath ? "#00ff66" : "#779988";
                             ctx.font = "bold 11px Fira Code"; ctx.fillText(gn.name, gn.x - 28, gn.y - 2);
@@ -1755,40 +1826,58 @@ Connection closed. See you on the next stop.</pre>
                         });
 
                         ctx.fillStyle = "#38bdf8"; ctx.font = "11px Fira Code";
-                        ctx.fillText("OPTIMAL PATH: Ingress → Auth-v1 → Orders → Core-DB   |   TOTAL: 15ms   |   mTLS: ENFORCED", 70, 236);
+                        ctx.fillText("BEST: 15ms (Ingress → Auth-v1 → Orders → Core-DB)  |  FALLBACK: 43ms  |  mTLS: ON", 46, 236);
 
                     } else if (currentAlgo === "syscall") {
+                        // Upgraded System Call Simulator with round-trip request & return packet
                         const steps = [
-                            { x: 115, label: "1. App calls read()",     zone: "USER SPACE (Ring 3)" },
-                            { x: 305, label: "2. Trap / syscall()",     zone: "CPU CONTEXT SWITCH" },
-                            { x: 485, label: "3. VFS & Driver Check",   zone: "KERNEL SPACE (Ring 0)" },
-                            { x: 675, label: "4. NVMe / SSD I/O",       zone: "HARDWARE LAYER" }
+                            { x: 115, y: 72,  label: "1. App calls read()",     sub: "User Buffer",    zone: "USER SPACE (Ring 3)" },
+                            { x: 305, y: 72,  label: "2. Trap / syscall()",     sub: "Context Switch", zone: "CPU RING TRANSITION" },
+                            { x: 485, y: 170, label: "3. VFS & Driver Check",   sub: "Page Cache",     zone: "KERNEL SPACE (Ring 0)" },
+                            { x: 665, y: 170, label: "4. NVMe / SSD I/O",       sub: "DMA Transfer",   zone: "HARDWARE LAYER" },
+                            { x: 485, y: 170, label: "5. Copy to User Buffer",  sub: "Return Data",    zone: "KERNEL SPACE (Ring 0)" },
+                            { x: 115, y: 72,  label: "6. sysret → Resume App",  sub: "bytes read ✓",   zone: "USER SPACE (Ring 3)" }
                         ];
                         if (isPlaying) stepCounter++;
-                        const activeIdx = Math.floor(stepCounter / 75) % steps.length;
+                        const activeStep = Math.floor(stepCounter / 70) % steps.length;
+                        const sCur = steps[activeStep];
 
-                        ctx.strokeStyle = "rgba(255, 77, 77, 0.5)";
+                        // Divider
+                        ctx.strokeStyle = "rgba(255, 77, 77, 0.55)";
                         ctx.setLineDash([6, 4]);
-                        ctx.beginPath(); ctx.moveTo(20, 128); ctx.lineTo(760, 128); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(20, 122); ctx.lineTo(760, 122); ctx.stroke();
                         ctx.setLineDash([]);
-                        ctx.fillStyle = "#ff4d4d"; ctx.font = "10px Fira Code";
-                        ctx.fillText("── USER SPACE (RING 3) ▲  |  ▼ KERNEL SPACE (RING 0) ──", 230, 122);
+                        ctx.fillStyle = "#ff4d4d"; ctx.font = "bold 10px Fira Code";
+                        ctx.fillText("── USER SPACE (RING 3) ▲   |   ▼ KERNEL SPACE (RING 0) ──", 215, 117);
 
-                        steps.forEach((s, idx) => {
-                            const y = idx < 2 ? 70 : 175;
-                            const isAct = idx === activeIdx;
-                            ctx.fillStyle = isAct ? "#00ff66" : "#0a1612";
-                            ctx.fillRect(s.x - 75, y - 22, 150, 44);
-                            ctx.strokeStyle = isAct ? "#fff" : "#00b347";
-                            ctx.lineWidth = isAct ? 2 : 1;
-                            ctx.strokeRect(s.x - 75, y - 22, 150, 44);
+                        // Static connectors
+                        const boxes = [steps[0], steps[1], steps[2], steps[3]];
+                        ctx.strokeStyle = "rgba(0, 179, 71, 0.45)";
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(190, 72); ctx.lineTo(230, 72);
+                        ctx.moveTo(380, 72); ctx.lineTo(485, 72); ctx.lineTo(485, 146);
+                        ctx.moveTo(560, 170); ctx.lineTo(590, 170);
+                        ctx.stroke();
 
-                            ctx.fillStyle = isAct ? "#0a0e14" : "#00ff66";
-                            ctx.font = "bold 10px Fira Code"; ctx.fillText(s.label, s.x - 66, y + 4);
+                        boxes.forEach((b, idx) => {
+                            const isHighlighted = (activeStep === idx) || (activeStep === 4 && idx === 2) || (activeStep === 5 && idx === 0);
+                            const isReturn = activeStep >= 4 && isHighlighted;
+                            ctx.fillStyle = isHighlighted ? (isReturn ? "#38bdf8" : "#00ff66") : "#0a1612";
+                            ctx.fillRect(b.x - 75, b.y - 24, 150, 48);
+                            ctx.strokeStyle = isHighlighted ? "#fff" : "#00b347";
+                            ctx.lineWidth = isHighlighted ? 2 : 1;
+                            ctx.strokeRect(b.x - 75, b.y - 24, 150, 48);
+
+                            ctx.fillStyle = isHighlighted ? "#0a0e14" : "#00ff66";
+                            ctx.font = "bold 10px Fira Code"; ctx.fillText(b.label.replace(/^[0-9]\.\s/, ""), b.x - 65, b.y - 2);
+                            ctx.fillStyle = isHighlighted ? "#0a0e14" : "#77bbaa";
+                            ctx.font = "9px Fira Code"; ctx.fillText(b.sub, b.x - 65, b.y + 14);
                         });
 
-                        ctx.fillStyle = "#ffd166"; ctx.font = "11px Fira Code";
-                        ctx.fillText(`ACTIVE PHASE: ${steps[activeIdx].zone} — ${steps[activeIdx].label}`, 180, 236);
+                        ctx.fillStyle = activeStep >= 4 ? "#38bdf8" : "#ffd166";
+                        ctx.font = "11px Fira Code";
+                        ctx.fillText(`STEP ${activeStep + 1}/6 [${sCur.zone}] → ${sCur.label}`, 120, 236);
                     }
 
                     if (isPlaying) animId = requestAnimationFrame(loop);
@@ -1959,10 +2048,19 @@ Connection closed. See you on the next stop.</pre>
                     } else if (lowerInput === "snow") {
                         snowEnabled = !snowEnabled;
                         appendOutput(`Winter snowfall effect: <span class="highlight">${snowEnabled ? "ENABLED ❄" : "DISABLED"}</span>`);
-                    } else if (lowerInput === "dogfight" || lowerInput === "airbattle" || lowerInput === "war") {
+                    } else if (lowerInput === "fireworks" || lowerInput === "fw" || lowerInput === "silvester") {
+                        fireworksEnabled = !fireworksEnabled;
+                        if (!fireworksEnabled) { fwRockets = []; fwParticles = []; }
+                        appendOutput(`Background fireworks: <span class="highlight">${fireworksEnabled ? "ENABLED 🎆" : "DISABLED"}</span>`);
+                    } else if (lowerInput === "air" || lowerInput === "dogfight" || lowerInput === "airbattle") {
                         battleEnabled = !battleEnabled;
                         if (!battleEnabled) { jets = []; bullets = []; }
                         appendOutput(`<span style="color:#ff4d4d;">[CLASSIFIED]</span> Air battle (jets): <span class="highlight">${battleEnabled ? "ENGAGED ✈" : "STAND DOWN"}</span>`);
+                    } else if (lowerInput === "war" || lowerInput === "allwar") {
+                        battleEnabled = true;
+                        tanksEnabled = true;
+                        shipsEnabled = true;
+                        appendOutput(`<span style="color:#ff4d4d;">[CLASSIFIED]</span> FULL WAR MODE: <span class="highlight">AIR + TANKS + SHIPS ENGAGED</span>`);
                     } else if (lowerInput === "tanks" || lowerInput === "panzer") {
                         tanksEnabled = !tanksEnabled;
                         if (!tanksEnabled) { tanks = []; shells = []; }
